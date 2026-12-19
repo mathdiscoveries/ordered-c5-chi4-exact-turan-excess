@@ -1,0 +1,1708 @@
+{
+  "status": "PASS",
+  "verify_file": "OrderedC5/Verify.lean",
+  "print_axioms_statements": 80,
+  "kernel_bound": true,
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 11,
+    "exact_lean_claims": 11,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 11,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "OrderedC5",
+  "sanity_file": "OrderedC5/Sanity.lean",
+  "source_doc": "report.md",
+  "source_files": 10,
+  "sources_sha256": "29e3f49dc497c25e3855343a8de3db28a19490741c092a46a75f044d746805a6",
+  "per_file_sha256": {
+    "OrderedC5.lean": "7839c9edac1a2965813891ed317b7cda6445402581f5f3deb71449bd58b67022",
+    "OrderedC5/Classify.lean": "0affe39b41d777931928dceee9d0bd02efa0bdda3bc1f32a4c67848d2fed1bcd",
+    "OrderedC5/Defs.lean": "a326bf593a250040f8bbfad3e916e693736902da88030a09c88f11165f8c9805",
+    "OrderedC5/Extremal.lean": "c79a31738a3cd774c3a619c557e72bc944c4d2d018d78b3aada502a0214f3dcd",
+    "OrderedC5/Lemmas.lean": "9c1ca407252d5c93091898737e512ee6756ee9e6534c21e29c5a31ce17c44a9b",
+    "OrderedC5/Lower.lean": "f082aea6a9bad29b3e44b763a6ecea0d6ad9ccd11b2d62063a4dd18c08c745a3",
+    "OrderedC5/Main.lean": "99a705f4926103ee307c775951c475ddd3401f1f7085b7ffc58c16406de5880f",
+    "OrderedC5/Sanity.lean": "8895efbacea28b903eaec795d9eda7da1979bc460ae064c7288010a559285f21",
+    "OrderedC5/Upper.lean": "933dfa048419059c5e860ae566148f13809c50aa2ca18c400b1c8fcb04f91f57",
+    "OrderedC5/Verify.lean": "dd2ddcc6ecfe86e2f8aa0cea6f5fcda927663b55336d2f7d4f8aa22c40e273dd"
+  },
+  "inputs_sha256": {
+    "OrderedC5/Verify.lean": "dd2ddcc6ecfe86e2f8aa0cea6f5fcda927663b55336d2f7d4f8aa22c40e273dd",
+    "OrderedC5.lean": "7839c9edac1a2965813891ed317b7cda6445402581f5f3deb71449bd58b67022",
+    "OrderedC5/Classify.lean": "0affe39b41d777931928dceee9d0bd02efa0bdda3bc1f32a4c67848d2fed1bcd",
+    "OrderedC5/Defs.lean": "a326bf593a250040f8bbfad3e916e693736902da88030a09c88f11165f8c9805",
+    "OrderedC5/Extremal.lean": "c79a31738a3cd774c3a619c557e72bc944c4d2d018d78b3aada502a0214f3dcd",
+    "OrderedC5/Lemmas.lean": "9c1ca407252d5c93091898737e512ee6756ee9e6534c21e29c5a31ce17c44a9b",
+    "OrderedC5/Lower.lean": "f082aea6a9bad29b3e44b763a6ecea0d6ad9ccd11b2d62063a4dd18c08c745a3",
+    "OrderedC5/Main.lean": "99a705f4926103ee307c775951c475ddd3401f1f7085b7ffc58c16406de5880f",
+    "OrderedC5/Upper.lean": "933dfa048419059c5e860ae566148f13809c50aa2ca18c400b1c8fcb04f91f57",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "28ebe52560fa12c3822ba01e23eb95ed2480e5d08ace2106e88746641bf4b089"
+  },
+  "per_file_code_signatures": {
+    "OrderedC5.lean": {
+      "code_sha256": "923c54d1a3af1d0a574c10378c1fb29f90f3bccbd1cb1acfad52d093252c5fcf",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Classify.lean": {
+      "code_sha256": "623bdfa234924681044802c7d69e13a6a719d30a14478bc7e6aacac9fd1f560d",
+      "code_lines": 248,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "mod_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Defs.lean": {
+      "code_sha256": "4556b7b98458ffd91f02be0f8bd86defd5cab167e978d2c38d970430d0209d5c",
+      "code_lines": 101,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Extremal.lean": {
+      "code_sha256": "93e535b46616bba513e9343354aed4177bb5f0dbd11d2c89711bb4545c49e4a0",
+      "code_lines": 149,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Lemmas.lean": {
+      "code_sha256": "3226b1dcaf88ff26ae3a277d05aee7c5804f4454b88a121bbc6dba9e001601a2",
+      "code_lines": 44,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Lower.lean": {
+      "code_sha256": "5c2353133c9c83c302ce2597c6bd43402f6383f2901339d562965598a94f5302",
+      "code_lines": 241,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Main.lean": {
+      "code_sha256": "52bb637575762f461f6bd1f0b71b92755023b437e547143e0533b654756b42d8",
+      "code_lines": 138,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Sanity.lean": {
+      "code_sha256": "276fcc79dec737b5b11e5421db8b7bee34cfbd623f95a5a1fc0180a1a19f1637",
+      "code_lines": 135,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Upper.lean": {
+      "code_sha256": "c9d817adc394e1f39e1e3fcbcc216be81133e8ee00301b4892ef0568913eafb1",
+      "code_lines": 293,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OrderedC5/Verify.lean": {
+      "code_sha256": "bff85db2954527096c750d6b2f64f67ec6a37040c6f1a790ac80b7268afcedd4",
+      "code_lines": 82,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "28ebe52560fa12c3822ba01e23eb95ed2480e5d08ace2106e88746641bf4b089",
+    "lakefile.toml": "d76bdf8d614ec7de518dcb778717f4b05132a9ee27935e0a933e7a0d834a3d86"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "theorems": [
+      "OrderedC5Sanity.plainCycle_cycle",
+      "OrderedC5Sanity.starRel_no",
+      "OrderedC5Sanity.isK4_yes",
+      "OrderedC5Sanity.starRel_yes",
+      "OrderedC5Sanity.fiveCycle_yes",
+      "OrderedC5Sanity.pathGraph_yes",
+      "OrderedC5Sanity.turan_no",
+      "OrderedC5Sanity.isK4_no",
+      "OrderedC5Sanity.graph_no",
+      "OrderedC5Sanity.colorable_no",
+      "OrderedC5Sanity.ofEdges_no",
+      "OrderedC5Sanity.split_yes",
+      "OrderedC5Sanity.deletion_triangle_two_nonvacuous",
+      "OrderedC5Sanity.chromatic_yes",
+      "OrderedC5Sanity.one_no",
+      "OrderedC5Sanity.chromatic_no",
+      "OrderedC5Sanity.edgeCount_yes",
+      "OrderedC5Sanity.contains_yes",
+      "OrderedC5Sanity.upper_bound_nonvacuous",
+      "OrderedC5Sanity.reverse_yes",
+      "OrderedC5Sanity.reverse_no",
+      "OrderedC5Sanity.deletion_triangle_one_nonvacuous",
+      "OrderedC5Sanity.two_rev_yes",
+      "OrderedC5Sanity.ordered_turan_number_nonvacuous",
+      "OrderedC5Sanity.pathRel_no",
+      "OrderedC5Sanity.pathGraph_no",
+      "OrderedC5Sanity.split_no",
+      "OrderedC5Sanity.two_no",
+      "OrderedC5Sanity.two_rev_no",
+      "OrderedC5Sanity.chromatic_one",
+      "OrderedC5Sanity.starGraph_no",
+      "OrderedC5Sanity.graph_yes",
+      "OrderedC5Sanity.interval_color_critical_nonvacuous",
+      "OrderedC5Sanity.edgeCount_no",
+      "OrderedC5Sanity.excess_formula_nonvacuous",
+      "OrderedC5Sanity.colorable_yes",
+      "OrderedC5Sanity.deleteEdge_yes",
+      "OrderedC5Sanity.interval_chromatic_four_iff_both_sides",
+      "OrderedC5Sanity.turan_reverse_nonvacuous",
+      "OrderedC5Sanity.patterns_are_five_cycles_nonvacuous",
+      "OrderedC5Sanity.deleteEdge_no",
+      "OrderedC5Sanity.fiveCycle_no",
+      "OrderedC5Sanity.pathRel_yes",
+      "OrderedC5Sanity.one_yes",
+      "OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous",
+      "OrderedC5Sanity.path_construction_nonvacuous",
+      "OrderedC5Sanity.plainCycle_not_pattern",
+      "OrderedC5Sanity.two_yes",
+      "OrderedC5Sanity.star_construction_nonvacuous",
+      "OrderedC5Sanity.contains_no",
+      "OrderedC5Sanity.ofEdges_yes",
+      "OrderedC5Sanity.turan_yes",
+      "OrderedC5Sanity.starGraph_yes"
+    ],
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 27,
+    "negative_tests": 19,
+    "errors": []
+  },
+  "declarations_verified": 80,
+  "axioms_stdout_sha256": "b929955984a1caa9318b3c15b48580302b529de7fbb5f8f77d7f2d65c5a6d671",
+  "axioms_out": "OrderedC5/axioms.out",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "OrderedC5.colorable_mono": "∀ {k : Nat} {H : OrderedC5.OrderedGraph k} {r s : Nat},   instLENat.le r s → OrderedC5.IntervalColorable H r → OrderedC5.IntervalColorable H s",
+      "OrderedC5.cover": "∀ (s₀ s₁ : Fin 5),   Ne s₀ s₁ →     ∀ (s₂ : Fin 5),       Ne s₀ s₂ →         Ne s₁ s₂ →           ∀ (s₃ : Fin 5),             Ne s₀ s₃ →               Ne s₁ s₃ →                 Ne s₂ s₃ →                   ∀ (s₄ : Fin 5),                     Ne s₀ s₄ →                       Ne s₁ s₄ →                         Ne s₂ s₄ →                           Ne s₃ s₄ → ∀ (x : Fin 5), Or (Eq x s₀) (Or (Eq x s₁) (Or (Eq x s₂) (Or (Eq x s₃) (Eq x s₄))))",
+      "OrderedC5.patterns_are_five_cycles": "And   (And (OrderedC5.IsFiveCycle OrderedC5.H₁)     (And (OrderedC5.IsFiveCycle OrderedC5.H₂) (OrderedC5.IsFiveCycle OrderedC5.H₂rev)))   (And (Ne OrderedC5.H₁ OrderedC5.H₂) (And (Ne OrderedC5.H₁ OrderedC5.H₂rev) (Ne OrderedC5.H₂ OrderedC5.H₂rev)))",
+      "OrderedC5.interval_chromatic_four_iff": "∀ (H : OrderedC5.OrderedGraph 5),   OrderedC5.IsFiveCycle H →     Iff (OrderedC5.IsIntervalChromaticNumber H 4)       (Or (Eq H OrderedC5.H₁) (Or (Eq H OrderedC5.H₂) (Eq H OrderedC5.H₂rev)))",
+      "OrderedC5.interval_color_critical": "∀ (H : OrderedC5.OrderedGraph 5),   OrderedC5.IsFiveCycle H →     OrderedC5.IsIntervalChromaticNumber H 4 →       Exists fun a =>         Exists fun b => And (Eq (H.adj a b) Bool.true) (OrderedC5.IsIntervalChromaticNumber (H.deleteEdge a b) 3)",
+      "OrderedC5.ordered_turan_number": "∀ (n : Nat) (H : OrderedC5.OrderedGraph 5),   OrderedC5.IsFiveCycle H →     OrderedC5.IsIntervalChromaticNumber H 4 →       OrderedC5.IsOrderedTuranNumber n H (instHDiv.hDiv (instHSub.hSub (instHAdd.hAdd (instHPow.hPow n 2) n) 1) 3)",
+      "OrderedC5.excess_formula": "∀ (n : Nat),   Eq (instHDiv.hDiv (instHSub.hSub (instHAdd.hAdd (instHPow.hPow n 2) n) 1) 3)     (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow n 2) 3) (instHDiv.hDiv (instHSub.hSub n 1) 3))",
+      "OrderedC5.path_construction": "∀ (n : Nat),   And (∀ (a b : Nat), Not (OrderedC5.Contains OrderedC5.H₁ (OrderedC5.pathGraph n a b)))     (Eq (OrderedC5.pathGraph n (instHDiv.hDiv n 3) (instHDiv.hDiv (instHAdd.hAdd n 2) 3)).edgeCount       (instHDiv.hDiv (instHSub.hSub (instHAdd.hAdd (instHPow.hPow n 2) n) 1) 3))",
+      "OrderedC5.star_construction": "∀ (n : Nat),   And (∀ (a b : Nat), Not (OrderedC5.Contains OrderedC5.H₂ (OrderedC5.starGraph n a b)))     (Eq (OrderedC5.starGraph n (instHDiv.hDiv n 3) (instHDiv.hDiv (instHAdd.hAdd n 2) 3)).edgeCount       (instHDiv.hDiv (instHSub.hSub (instHAdd.hAdd (instHPow.hPow n 2) n) 1) 3))",
+      "OrderedC5.deletion_triangle_one": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n),   Not (OrderedC5.Contains OrderedC5.H₁ G) →     (Exists fun a => Exists fun b => Exists fun c => Exists fun d => OrderedC5.IsK4 G a b c d) →       Exists fun a =>         Exists fun b =>           Exists fun c =>             Exists fun d =>               And (OrderedC5.IsK4 G a b c d)                 (∀ (w : Fin n),                   Ne w c →                     Not (And (Eq (G.adj a w) Bool.true) (And (Eq (G.adj b w) Bool.true) (Eq (G.adj d w) Bool.true))))",
+      "OrderedC5.deletion_triangle_two": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n),   Not (OrderedC5.Contains OrderedC5.H₂ G) →     (Exists fun a => Exists fun b => Exists fun c => Exists fun d => OrderedC5.IsK4 G a b c d) →       Exists fun a =>         Exists fun b =>           Exists fun c =>             Exists fun d =>               And (OrderedC5.IsK4 G a b c d)                 (∀ (w : Fin n),                   Ne w b →                     Not (And (Eq (G.adj a w) Bool.true) (And (Eq (G.adj c w) Bool.true) (Eq (G.adj d w) Bool.true))))",
+      "OrderedC5.upper_bound": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n),   Or (Not (OrderedC5.Contains OrderedC5.H₁ G)) (Not (OrderedC5.Contains OrderedC5.H₂ G)) →     instLENat.le G.edgeCount (instHDiv.hDiv (instHSub.hSub (instHAdd.hAdd (instHPow.hPow n 2) n) 1) 3)",
+      "OrderedC5.isK4_iff": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n) (a b c d : Fin n),   Iff (OrderedC5.IsK4 G a b c d) (OrderedC5.Clique G.adj (List.finRange n) a b c d)",
+      "OrderedC5.E_perm": "∀ {α : Type} {A : α → α → Bool},   (∀ (i j : α), Eq (A i j) (A j i)) → ∀ {L M : List α}, L.Perm M → Eq (OrderedC5.E A L) (OrderedC5.E A M)",
+      "OrderedC5.E_le_choose": "∀ {α : Type} {A : α → α → Bool} (L : List α),   instLENat.le (instHAdd.hAdd (instHMul.hMul 2 (OrderedC5.E A L)) L.length) (instHMul.hMul L.length L.length)",
+      "OrderedC5.countP_two": "∀ {α : Type} (p q : α → Bool) (W : List α),   (∀ (w : α), List.instMembership.mem W w → Not (And (Eq (p w) Bool.true) (Eq (q w) Bool.true))) →     instLENat.le (instHAdd.hAdd (List.countP p W) (List.countP q W)) W.length",
+      "OrderedC5.countP_three": "∀ {α : Type} (p q r : α → Bool) (W : List α),   (∀ (w : α),       List.instMembership.mem W w → Not (And (Eq (p w) Bool.true) (And (Eq (q w) Bool.true) (Eq (r w) Bool.true)))) →     instLENat.le (instHAdd.hAdd (instHAdd.hAdd (List.countP p W) (List.countP q W)) (List.countP r W))       (instHMul.hMul 2 W.length)",
+      "OrderedC5.delete_two": "∀ {α : Type} {A : α → α → Bool} (a b : α) (W : List α),   (∀ (w : α), List.instMembership.mem W w → Not (And (Eq (A a w) Bool.true) (Eq (A b w) Bool.true))) →     instLENat.le (OrderedC5.E A (List.cons a (List.cons b W)))       (instHAdd.hAdd (instHAdd.hAdd (OrderedC5.E A W) W.length) 1)",
+      "OrderedC5.delete_three": "∀ {α : Type} {A : α → α → Bool} (a b c : α) (W : List α),   (∀ (w : α),       List.instMembership.mem W w →         Not (And (Eq (A a w) Bool.true) (And (Eq (A b w) Bool.true) (Eq (A c w) Bool.true)))) →     instLENat.le (OrderedC5.E A (List.cons a (List.cons b (List.cons c W))))       (instHAdd.hAdd (instHAdd.hAdd (OrderedC5.E A W) (instHMul.hMul 2 W.length)) 3)",
+      "OrderedC5.delete_three_of_clique": "∀ {α : Type} {A : α → α → Bool} (a b c d : α) (W : List α),   (∀ (w : α),       List.instMembership.mem W w →         Not (And (Eq (A a w) Bool.true) (And (Eq (A b w) Bool.true) (Eq (A c w) Bool.true)))) →     instLENat.le (OrderedC5.E A (List.cons a (List.cons b (List.cons c (List.cons d W)))))       (instHAdd.hAdd (instHAdd.hAdd (OrderedC5.E A (List.cons d W)) (instHMul.hMul 2 W.length)) 6)",
+      "OrderedC5.f_step_two": "∀ (m : Nat),   instLENat.le 1 m → instLENat.le (instHAdd.hAdd (instHAdd.hAdd (OrderedC5.f m) m) 1) (OrderedC5.f (instHAdd.hAdd m 2))",
+      "OrderedC5.f_step_three": "∀ (m : Nat),   instLENat.le 1 m →     Eq (OrderedC5.f (instHAdd.hAdd m 3)) (instHAdd.hAdd (instHAdd.hAdd (OrderedC5.f m) (instHMul.hMul 2 m)) 4)",
+      "OrderedC5.f_small": "∀ (e n : Nat),   instLENat.le n 4 →     instLENat.le (instHAdd.hAdd (instHMul.hMul 2 e) n) (instHMul.hMul n n) → instLENat.le e (OrderedC5.f n)",
+      "OrderedC5.perm_of_mem": "∀ {α : Type} [DecidableEq α] {V : List α} {a : α},   List.instMembership.mem V a →     Exists fun W => And (V.Perm (List.cons a W)) (∀ (w : α), List.instMembership.mem W w → List.instMembership.mem V w)",
+      "OrderedC5.clique_of_four": "∀ {n : Nat} {A : Fin n → Fin n → Bool} {V : List (Fin n)},   (∀ (i j : Fin n), Eq (A i j) (A j i)) →     (∀ (i : Fin n), Eq (A i i) Bool.false) →       ∀ {x y z w : Fin n},         List.instMembership.mem V x →           List.instMembership.mem V y →             List.instMembership.mem V z →               List.instMembership.mem V w →                 Eq (A x y) Bool.true →                   Eq (A x z) Bool.true →                     Eq (A x w) Bool.true →                       Eq (A y z) Bool.true →                         Eq (A y w) Bool.true →                           Eq (A z w) Bool.true →                             Exists fun a => Exists fun b => Exists fun c => Exists fun d => OrderedC5.Clique A V a b c d",
+      "OrderedC5.deletion_bound": "∀ {n : Nat} (A : Fin n → Fin n → Bool),   (∀ (i j : Fin n), Eq (A i j) (A j i)) →     (∀ (i : Fin n), Eq (A i i) Bool.false) →       (∀ (V : List (Fin n)),           (Exists fun a => Exists fun b => Exists fun c => Exists fun d => OrderedC5.Clique A V a b c d) →             OrderedC5.GoodTriangle A V) →         ∀ (m : Nat) (V : List (Fin n)), Eq V.length m → V.Nodup → instLENat.le (OrderedC5.E A V) (OrderedC5.f m)",
+      "OrderedC5.extreme_one": "∀ {n : Nat} (A : Fin n → Fin n → Bool),   (∀ (i j : Fin n), Eq (A i j) (A j i)) →     (∀ (i : Fin n), Eq (A i i) Bool.false) →       OrderedC5.FreeOne A →         ∀ (V : List (Fin n)) (m : Nat) (a b c d : Fin n),           Eq (instHAdd.hAdd (instHMul.hMul b.val (instHAdd.hAdd n 1)) (instHSub.hSub n d.val)) m →             OrderedC5.Clique A V a b c d →               Exists fun a =>                 Exists fun b =>                   Exists fun c =>                     Exists fun d =>                       And (OrderedC5.Clique A V a b c d)                         (∀ (w : Fin n),                           List.instMembership.mem V w →                             Ne w c →                               Not (And (Eq (A a w) Bool.true) (And (Eq (A b w) Bool.true) (Eq (A d w) Bool.true))))",
+      "OrderedC5.extreme_two": "∀ {n : Nat} (A : Fin n → Fin n → Bool),   (∀ (i j : Fin n), Eq (A i j) (A j i)) →     (∀ (i : Fin n), Eq (A i i) Bool.false) →       OrderedC5.FreeTwo A →         ∀ (V : List (Fin n)) (m : Nat) (a b c d : Fin n),           Eq (instHAdd.hAdd a.val (instHSub.hSub n d.val)) m →             OrderedC5.Clique A V a b c d →               Exists fun a =>                 Exists fun b =>                   Exists fun c =>                     Exists fun d =>                       And (OrderedC5.Clique A V a b c d)                         (∀ (w : Fin n),                           List.instMembership.mem V w →                             Ne w b →                               Not (And (Eq (A a w) Bool.true) (And (Eq (A c w) Bool.true) (Eq (A d w) Bool.true))))",
+      "OrderedC5.good_one": "∀ {n : Nat} (A : Fin n → Fin n → Bool),   (∀ (i j : Fin n), Eq (A i j) (A j i)) →     (∀ (i : Fin n), Eq (A i i) Bool.false) →       OrderedC5.FreeOne A →         ∀ (V : List (Fin n)),           (Exists fun a => Exists fun b => Exists fun c => Exists fun d => OrderedC5.Clique A V a b c d) →             OrderedC5.GoodTriangle A V",
+      "OrderedC5.good_two": "∀ {n : Nat} (A : Fin n → Fin n → Bool),   (∀ (i j : Fin n), Eq (A i j) (A j i)) →     (∀ (i : Fin n), Eq (A i i) Bool.false) →       OrderedC5.FreeTwo A →         ∀ (V : List (Fin n)),           (Exists fun a => Exists fun b => Exists fun c => Exists fun d => OrderedC5.Clique A V a b c d) →             OrderedC5.GoodTriangle A V",
+      "OrderedC5.E_eq_sum": "∀ {n : Nat} (A : Fin n → Fin n → Bool) (L : List (Fin n)),   List.Pairwise (fun x1 x2 => instLTFin.lt x1 x2) L →     Eq (OrderedC5.E A L)       (List.map (fun i => List.countP (fun j => ((i.decLt j).decide (instLTFin.lt i j)).and (A i j)) L) L).sum",
+      "OrderedC5.edgeCount_eq": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), Eq G.edgeCount (OrderedC5.E G.adj (List.finRange n))",
+      "OrderedC5.edgeCount_le": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n),   (∀ (V : List (Fin n)),       (Exists fun a => Exists fun b => Exists fun c => Exists fun d => OrderedC5.Clique G.adj V a b c d) →         OrderedC5.GoodTriangle G.adj V) →     instLENat.le G.edgeCount (OrderedC5.f n)",
+      "OrderedC5.upper_one": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), OrderedC5.FreeOne G.adj → instLENat.le G.edgeCount (OrderedC5.f n)",
+      "OrderedC5.upper_two": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), OrderedC5.FreeTwo G.adj → instLENat.le G.edgeCount (OrderedC5.f n)",
+      "OrderedC5.chromatic_succ_iff": "∀ {k : Nat} (H : OrderedC5.OrderedGraph k) (r : Nat),   Iff (OrderedC5.IsIntervalChromaticNumber H (instHAdd.hAdd r 1))     (And (OrderedC5.IntervalColorable H (instHAdd.hAdd r 1)) (Not (OrderedC5.IntervalColorable H r)))",
+      "OrderedC5.colorable_iff": "∀ (H : OrderedC5.OrderedGraph 5) (r : Nat),   Iff (OrderedC5.IntervalColorable H r)     (Exists fun c₀ =>       Exists fun c₁ =>         Exists fun c₂ =>           Exists fun c₃ =>             Exists fun c₄ =>               And (And (instLEFin.le c₀ c₁) (And (instLEFin.le c₁ c₂) (And (instLEFin.le c₂ c₃) (instLEFin.le c₃ c₄))))                 (And (Eq (H.adj 0 1) Bool.true → Ne c₀ c₁)                   (And (Eq (H.adj 0 2) Bool.true → Ne c₀ c₂)                     (And (Eq (H.adj 0 3) Bool.true → Ne c₀ c₃)                       (And (Eq (H.adj 0 4) Bool.true → Ne c₀ c₄)                         (And (Eq (H.adj 1 2) Bool.true → Ne c₁ c₂)                           (And (Eq (H.adj 1 3) Bool.true → Ne c₁ c₃)                             (And (Eq (H.adj 1 4) Bool.true → Ne c₁ c₄)                               (And (Eq (H.adj 2 3) Bool.true → Ne c₂ c₃)                                 (And (Eq (H.adj 2 4) Bool.true → Ne c₂ c₄)                                   (Eq (H.adj 3 4) Bool.true → Ne c₃ c₄)))))))))))",
+      "OrderedC5.colorable_four": "∀ (H : OrderedC5.OrderedGraph 5),   Iff (OrderedC5.IntervalColorable H 4)     (Not       (And (Eq (H.adj 0 1) Bool.true)         (And (Eq (H.adj 1 2) Bool.true) (And (Eq (H.adj 2 3) Bool.true) (Eq (H.adj 3 4) Bool.true)))))",
+      "OrderedC5.colorable_three": "∀ (H : OrderedC5.OrderedGraph 5), Iff (OrderedC5.IntervalColorable H 3) (Eq (OrderedC5.three H) Bool.true)",
+      "OrderedC5.graph_ext": "∀ {n : Nat} {G H : OrderedC5.OrderedGraph n}, (∀ (i j : Fin n), Eq (G.adj i j) (H.adj i j)) → Eq G H",
+      "OrderedC5.good_table": "∀ (s₀ s₁ s₂ s₃ s₄ : Fin 5),   Eq     ((((((((((((instDecidableEqFin 5 s₀ s₁).decide (Eq s₀ s₁)).or ((instDecidableEqFin 5 s₀ s₂).decide (Eq s₀ s₂))).or                                       ((instDecidableEqFin 5 s₀ s₃).decide (Eq s₀ s₃))).or                                   ((instDecidableEqFin 5 s₀ s₄).decide (Eq s₀ s₄))).or                               ((instDecidableEqFin 5 s₁ s₂).decide (Eq s₁ s₂))).or                           ((instDecidableEqFin 5 s₁ s₃).decide (Eq s₁ s₃))).or                       ((instDecidableEqFin 5 s₁ s₄).decide (Eq s₁ s₄))).or                   ((instDecidableEqFin 5 s₂ s₃).decide (Eq s₂ s₃))).or               ((instDecidableEqFin 5 s₂ s₄).decide (Eq s₂ s₄))).or           ((instDecidableEqFin 5 s₃ s₄).decide (Eq s₃ s₄))).or       (OrderedC5.good s₀ s₁ s₂ s₃ s₄))     Bool.true",
+      "OrderedC5.good_all": "∀ {s₀ s₁ s₂ s₃ s₄ : Fin 5},   Ne s₀ s₁ →     Ne s₀ s₂ →       Ne s₀ s₃ →         Ne s₀ s₄ →           Ne s₁ s₂ → Ne s₁ s₃ → Ne s₁ s₄ → Ne s₂ s₃ → Ne s₂ s₄ → Ne s₃ s₄ → Eq (OrderedC5.good s₀ s₁ s₂ s₃ s₄) Bool.true",
+      "OrderedC5.adj_eq_cyc": "∀ {H : OrderedC5.OrderedGraph 5} {σ : Fin 5 → Fin 5},   (∀ (i j : Fin 5), Eq (σ i) (σ j) → Eq i j) →     (∀ (i j : Fin 5),         Iff (Eq (H.adj (σ i) (σ j)) Bool.true) (Or (Eq j (instHAdd.hAdd i 1)) (Eq i (instHAdd.hAdd j 1)))) →       ∀ (x y : Fin 5), Eq (H.adj x y) (OrderedC5.cyc (σ 0) (σ 1) (σ 2) (σ 3) (σ 4) x y)",
+      "OrderedC5.cycle_one": "OrderedC5.IsFiveCycle OrderedC5.H₁",
+      "OrderedC5.cycle_two": "OrderedC5.IsFiveCycle OrderedC5.H₂",
+      "OrderedC5.cycle_two_rev": "OrderedC5.IsFiveCycle OrderedC5.H₂rev",
+      "OrderedC5.chromatic_three_of": "∀ (H : OrderedC5.OrderedGraph 5),   Eq (OrderedC5.three H) Bool.true → Not (OrderedC5.IntervalColorable H 2) → OrderedC5.IsIntervalChromaticNumber H 3",
+      "OrderedC5.critical_one": "OrderedC5.IsIntervalChromaticNumber (OrderedC5.H₁.deleteEdge 0 1) 3",
+      "OrderedC5.critical_two": "OrderedC5.IsIntervalChromaticNumber (OrderedC5.H₂.deleteEdge 2 3) 3",
+      "OrderedC5.critical_two_rev": "OrderedC5.IsIntervalChromaticNumber (OrderedC5.H₂rev.deleteEdge 1 2) 3",
+      "OrderedC5.pathRel_iff": "∀ {a b i j : Nat},   Iff (Eq (OrderedC5.pathRel a b i j) Bool.true)     (Or       (Or (And (instLTNat.lt i a) (instLENat.le a j))         (And (instLTNat.lt i (instHAdd.hAdd a b)) (instLENat.le (instHAdd.hAdd a b) j)))       (Or         (Or (And (instLTNat.lt j a) (instLENat.le a i))           (And (instLTNat.lt j (instHAdd.hAdd a b)) (instLENat.le (instHAdd.hAdd a b) i)))         (Or (And (instLENat.le a i) (And (Eq j (instHAdd.hAdd i 1)) (instLTNat.lt j (instHAdd.hAdd a b))))           (And (instLENat.le a j) (And (Eq i (instHAdd.hAdd j 1)) (instLTNat.lt i (instHAdd.hAdd a b)))))))",
+      "OrderedC5.starRel_iff": "∀ {a b i j : Nat},   Iff (Eq (OrderedC5.starRel a b i j) Bool.true)     (Or       (Or (And (instLTNat.lt i a) (instLENat.le a j))         (And (instLTNat.lt i (instHAdd.hAdd a b)) (instLENat.le (instHAdd.hAdd a b) j)))       (Or         (Or (And (instLTNat.lt j a) (instLENat.le a i))           (And (instLTNat.lt j (instHAdd.hAdd a b)) (instLENat.le (instHAdd.hAdd a b) i)))         (Or (And (Eq i a) (And (instLTNat.lt a j) (instLTNat.lt j (instHAdd.hAdd a b))))           (And (Eq j a) (And (instLTNat.lt a i) (instLTNat.lt i (instHAdd.hAdd a b)))))))",
+      "OrderedC5.pathRel_symm": "∀ (a b i j : Nat), Eq (OrderedC5.pathRel a b i j) (OrderedC5.pathRel a b j i)",
+      "OrderedC5.starRel_symm": "∀ (a b i j : Nat), Eq (OrderedC5.starRel a b i j) (OrderedC5.starRel a b j i)",
+      "OrderedC5.pathRel_lt": "∀ {a b i j : Nat},   instLTNat.lt i j →     Eq (OrderedC5.pathRel a b i j) Bool.true →       Or (OrderedC5.Split a b i j)         (And (instLENat.le a i) (And (Eq j (instHAdd.hAdd i 1)) (instLTNat.lt j (instHAdd.hAdd a b))))",
+      "OrderedC5.starRel_lt": "∀ {a b i j : Nat},   instLTNat.lt i j →     Eq (OrderedC5.starRel a b i j) Bool.true →       Or (OrderedC5.Split a b i j) (And (Eq i a) (instLTNat.lt j (instHAdd.hAdd a b)))",
+      "OrderedC5.pathGraph_free": "∀ (n a b : Nat), OrderedC5.FreeOne (OrderedC5.pathGraph n a b).adj",
+      "OrderedC5.starGraph_free": "∀ (n a b : Nat), OrderedC5.FreeTwo (OrderedC5.starGraph n a b).adj",
+      "OrderedC5.E_map": "∀ {α β : Type} (g : α → β) (B : β → β → Bool) (L : List α),   Eq (OrderedC5.E (fun i j => B (g i) (g j)) L) (OrderedC5.E B (List.map g L))",
+      "OrderedC5.E_range_succ": "∀ (B : Nat → Nat → Bool),   (∀ (i j : Nat), Eq (B i j) (B j i)) →     ∀ (n : Nat),       Eq (OrderedC5.E B (List.range (instHAdd.hAdd n 1)))         (instHAdd.hAdd (OrderedC5.E B (List.range n)) (List.countP (B n) (List.range n)))",
+      "OrderedC5.countP_lt": "∀ (t m : Nat), instLENat.le t m → Eq (List.countP (fun i => (i.decLt t).decide (instLTNat.lt i t)) (List.range m)) t",
+      "OrderedC5.path_back": "∀ (a b m : Nat), Eq (List.countP (OrderedC5.pathRel a b m) (List.range m)) (OrderedC5.back a b m)",
+      "OrderedC5.star_back": "∀ (a b m : Nat), Eq (List.countP (OrderedC5.starRel a b m) (List.range m)) (OrderedC5.back a b m)",
+      "OrderedC5.total_first": "∀ (B : Nat → Nat → Bool),   (∀ (i j : Nat), Eq (B i j) (B j i)) →     ∀ (a b : Nat),       (∀ (m : Nat), Eq (List.countP (B m) (List.range m)) (OrderedC5.back a b m)) →         ∀ (m : Nat), instLENat.le m a → Eq (OrderedC5.E B (List.range m)) 0",
+      "OrderedC5.total_middle": "∀ (B : Nat → Nat → Bool),   (∀ (i j : Nat), Eq (B i j) (B j i)) →     ∀ (a b : Nat),       (∀ (m : Nat), Eq (List.countP (B m) (List.range m)) (OrderedC5.back a b m)) →         ∀ (s : Nat),           instLENat.le (instHAdd.hAdd s 1) b →             Eq (OrderedC5.E B (List.range (instHAdd.hAdd a (instHAdd.hAdd s 1))))               (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd s 1) a) s)",
+      "OrderedC5.total_last": "∀ (B : Nat → Nat → Bool),   (∀ (i j : Nat), Eq (B i j) (B j i)) →     ∀ (a b : Nat),       (∀ (m : Nat), Eq (List.countP (B m) (List.range m)) (OrderedC5.back a b m)) →         instLENat.le 1 b →           ∀ (t : Nat),             Eq (OrderedC5.E B (List.range (instHAdd.hAdd (instHAdd.hAdd a b) t)))               (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul b a) (instHSub.hSub b 1))                 (instHMul.hMul t (instHAdd.hAdd a b)))",
+      "OrderedC5.total_eq": "∀ (B : Nat → Nat → Bool),   (∀ (i j : Nat), Eq (B i j) (B j i)) →     ∀ (n : Nat),       (∀ (m : Nat),           Eq (List.countP (B m) (List.range m))             (OrderedC5.back (instHDiv.hDiv n 3) (instHDiv.hDiv (instHAdd.hAdd n 2) 3) m)) →         Eq (OrderedC5.E B (List.range n)) (OrderedC5.f n)",
+      "OrderedC5.finRange_map_val": "∀ (n : Nat), Eq (List.map (fun i => i.val) (List.finRange n)) (List.range n)",
+      "OrderedC5.pathGraph_edges": "∀ (n : Nat),   Eq (OrderedC5.pathGraph n (instHDiv.hDiv n 3) (instHDiv.hDiv (instHAdd.hAdd n 2) 3)).edgeCount (OrderedC5.f n)",
+      "OrderedC5.starGraph_edges": "∀ (n : Nat),   Eq (OrderedC5.starGraph n (instHDiv.hDiv n 3) (instHDiv.hDiv (instHAdd.hAdd n 2) 3)).edgeCount (OrderedC5.f n)",
+      "OrderedC5.contains_of_five": "∀ {n : Nat} {H : OrderedC5.OrderedGraph 5} (G : OrderedC5.OrderedGraph n) (p q r s t : Fin n),   instLTFin.lt p q →     instLTFin.lt q r →       instLTFin.lt r s →         instLTFin.lt s t →           (∀ (i j : Fin 5),               Eq (H.adj i j) Bool.true → Eq (G.adj (OrderedC5.col p q r s t i) (OrderedC5.col p q r s t j)) Bool.true) →             OrderedC5.Contains H G",
+      "OrderedC5.free_one_iff": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), Iff (Not (OrderedC5.Contains OrderedC5.H₁ G)) (OrderedC5.FreeOne G.adj)",
+      "OrderedC5.free_two_iff": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), Iff (Not (OrderedC5.Contains OrderedC5.H₂ G)) (OrderedC5.FreeTwo G.adj)",
+      "OrderedC5.turan_one": "∀ (n : Nat), OrderedC5.IsOrderedTuranNumber n OrderedC5.H₁ (OrderedC5.f n)",
+      "OrderedC5.turan_two": "∀ (n : Nat), OrderedC5.IsOrderedTuranNumber n OrderedC5.H₂ (OrderedC5.f n)",
+      "OrderedC5.reverse_reverse": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), Eq G.reverse.reverse G",
+      "OrderedC5.contains_reverse": "∀ {n k : Nat} {H : OrderedC5.OrderedGraph k} {G : OrderedC5.OrderedGraph n},   OrderedC5.Contains H G → OrderedC5.Contains H.reverse G.reverse",
+      "OrderedC5.edgeCount_reverse": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), Eq G.reverse.edgeCount G.edgeCount",
+      "OrderedC5.turan_reverse": "∀ {n k m : Nat} {H : OrderedC5.OrderedGraph k},   OrderedC5.IsOrderedTuranNumber n H m → OrderedC5.IsOrderedTuranNumber n H.reverse m",
+      "OrderedC5.reverse_two": "Eq OrderedC5.H₂.reverse OrderedC5.H₂rev"
+    },
+    "verify_axiom_queries_count": 80,
+    "trusted_definition_surface": [
+      "OrderedC5.Clique (OrderedC5.Upper)",
+      "OrderedC5.Contains (OrderedC5.Defs)",
+      "OrderedC5.E (OrderedC5.Upper)",
+      "OrderedC5.E._f (OrderedC5.Upper)",
+      "OrderedC5.E.match_1 (OrderedC5.Upper)",
+      "OrderedC5.FreeOne (OrderedC5.Extremal)",
+      "OrderedC5.FreeTwo (OrderedC5.Extremal)",
+      "OrderedC5.GoodTriangle (OrderedC5.Upper)",
+      "OrderedC5.H₁ (OrderedC5.Defs)",
+      "OrderedC5.H₂ (OrderedC5.Defs)",
+      "OrderedC5.H₂rev (OrderedC5.Defs)",
+      "OrderedC5.IntervalColorable (OrderedC5.Defs)",
+      "OrderedC5.IsFiveCycle (OrderedC5.Defs)",
+      "OrderedC5.IsFiveCycle._proof_1 (OrderedC5.Defs)",
+      "OrderedC5.IsIntervalChromaticNumber (OrderedC5.Defs)",
+      "OrderedC5.IsK4 (OrderedC5.Defs)",
+      "OrderedC5.IsOrderedTuranNumber (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.adj (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.deleteEdge (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.deleteEdge._proof_1 (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.deleteEdge._proof_2 (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.edgeCount (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.mk (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.reverse (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.reverse._proof_1 (OrderedC5.Defs)",
+      "OrderedC5.OrderedGraph.reverse._proof_2 (OrderedC5.Defs)",
+      "OrderedC5.Split (OrderedC5.Defs)",
+      "OrderedC5.back (OrderedC5.Lower)",
+      "OrderedC5.col (OrderedC5.Classify)",
+      "OrderedC5.col.match_1 (OrderedC5.Classify)",
+      "OrderedC5.cyc (OrderedC5.Classify)",
+      "OrderedC5.f (OrderedC5.Upper)",
+      "OrderedC5.good (OrderedC5.Classify)",
+      "OrderedC5.instDecidableSplit (OrderedC5.Defs)",
+      "OrderedC5.instDecidableSplit._proof_1 (OrderedC5.Defs)",
+      "OrderedC5.ofEdges (OrderedC5.Defs)",
+      "OrderedC5.ofEdges._proof_1 (OrderedC5.Defs)",
+      "OrderedC5.ofEdges._proof_2 (OrderedC5.Defs)",
+      "OrderedC5.ofEdges._proof_3 (OrderedC5.Defs)",
+      "OrderedC5.pathGraph (OrderedC5.Defs)",
+      "OrderedC5.pathGraph._proof_1 (OrderedC5.Defs)",
+      "OrderedC5.pathGraph._proof_2 (OrderedC5.Defs)",
+      "OrderedC5.pathRel (OrderedC5.Defs)",
+      "OrderedC5.starGraph (OrderedC5.Defs)",
+      "OrderedC5.starGraph._proof_1 (OrderedC5.Defs)",
+      "OrderedC5.starGraph._proof_2 (OrderedC5.Defs)",
+      "OrderedC5.starRel (OrderedC5.Defs)",
+      "OrderedC5.three (OrderedC5.Classify)",
+      "OrderedC5.three._proof_1 (OrderedC5.Classify)"
+    ],
+    "custom_definition_count": 50,
+    "spec_comparator_checked": 33,
+    "spec_comparator_theorems_checked": 11,
+    "spec_comparator_definitions_checked": 22,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "statements": {
+      "OrderedC5.patterns_are_five_cycles": "(OrderedC5.IsFiveCycle OrderedC5.H₁ ∧ OrderedC5.IsFiveCycle OrderedC5.H₂ ∧ OrderedC5.IsFiveCycle OrderedC5.H₂rev) ∧ OrderedC5.H₁ ≠ OrderedC5.H₂ ∧ OrderedC5.H₁ ≠ OrderedC5.H₂rev ∧ OrderedC5.H₂ ≠ OrderedC5.H₂rev",
+      "OrderedC5.interval_chromatic_four_iff": "∀ (H : OrderedC5.OrderedGraph 5), OrderedC5.IsFiveCycle H → (OrderedC5.IsIntervalChromaticNumber H 4 ↔ H = OrderedC5.H₁ ∨ H = OrderedC5.H₂ ∨ H = OrderedC5.H₂rev)",
+      "OrderedC5.interval_color_critical": "∀ (H : OrderedC5.OrderedGraph 5), OrderedC5.IsFiveCycle H → OrderedC5.IsIntervalChromaticNumber H 4 → ∃ (a : Fin 5), ∃ (b : Fin 5), H.adj a b = true ∧ OrderedC5.IsIntervalChromaticNumber (H.deleteEdge a b) 3",
+      "OrderedC5.ordered_turan_number": "∀ (n : Nat) (H : OrderedC5.OrderedGraph 5), OrderedC5.IsFiveCycle H → OrderedC5.IsIntervalChromaticNumber H 4 → OrderedC5.IsOrderedTuranNumber n H ((n ^ 2 + n - 1) / 3)",
+      "OrderedC5.excess_formula": "∀ (n : Nat), (n ^ 2 + n - 1) / 3 = n ^ 2 / 3 + (n - 1) / 3",
+      "OrderedC5.path_construction": "∀ (n : Nat), (∀ (a b : Nat), ¬OrderedC5.Contains OrderedC5.H₁ (OrderedC5.pathGraph n a b)) ∧ (OrderedC5.pathGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3",
+      "OrderedC5.star_construction": "∀ (n : Nat), (∀ (a b : Nat), ¬OrderedC5.Contains OrderedC5.H₂ (OrderedC5.starGraph n a b)) ∧ (OrderedC5.starGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3",
+      "OrderedC5.deletion_triangle_one": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains OrderedC5.H₁ G → (∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d) → ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d ∧ ∀ (w : Fin n), w ≠ c → ¬(G.adj a w = true ∧ G.adj b w = true ∧ G.adj d w = true)",
+      "OrderedC5.deletion_triangle_two": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains OrderedC5.H₂ G → (∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d) → ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d ∧ ∀ (w : Fin n), w ≠ b → ¬(G.adj a w = true ∧ G.adj c w = true ∧ G.adj d w = true)",
+      "OrderedC5.upper_bound": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains OrderedC5.H₁ G ∨ ¬OrderedC5.Contains OrderedC5.H₂ G → G.edgeCount ≤ (n ^ 2 + n - 1) / 3",
+      "OrderedC5.turan_reverse": "∀ {n k m : Nat} {H : OrderedC5.OrderedGraph k}, OrderedC5.IsOrderedTuranNumber n H m → OrderedC5.IsOrderedTuranNumber n H.reverse m"
+    },
+    "statement_sha256": {
+      "OrderedC5.patterns_are_five_cycles": "f3b2859bb41e2072f2e801c7247b6958d50ed72a08e7286d342c6a57919b9b32",
+      "OrderedC5.interval_chromatic_four_iff": "0353ba4bfb4a26a179fb8348b2993b0d95b5212f38f8fb5054d475ee7ffbd507",
+      "OrderedC5.interval_color_critical": "ce5821bf45ec28073008c05757e255563909ea9107704919ff2d466579cadba7",
+      "OrderedC5.ordered_turan_number": "da25b34573760b4f41327b9608b903aa3d9ebc1bc03619ca441f4d1faf0e852d",
+      "OrderedC5.excess_formula": "d193bfadbc05370d5a8b20a0b3cdf1652d4826093c1237c26c3ef384af5ded64",
+      "OrderedC5.path_construction": "609edab6cf6722575e76d758e56c9fb976adebe15ff234281d51ef48393e5b4e",
+      "OrderedC5.star_construction": "d9a0d56fe0de1f4059a5ed0a4d9392a4930bd2922a5a4cc42c262858c3ef9c11",
+      "OrderedC5.deletion_triangle_one": "2356b3e81cc8cce756befb7b6d9fe3b73f9c368754132e0b1c99790db7f07c88",
+      "OrderedC5.deletion_triangle_two": "0edbd54d1f2f39f41a521341281e5d20aa0991311da68f9fcabc85076304269b",
+      "OrderedC5.upper_bound": "a70597ce54ca65275a37ac8fba90a5da67d9af7f7828d590be234b5150c4f2ed",
+      "OrderedC5.turan_reverse": "383bf3c40c30ca8a57710254671e0d6230eae73a64c715c7abb1d065bc586c40"
+    },
+    "binders": {
+      "OrderedC5.patterns_are_five_cycles": 0,
+      "OrderedC5.interval_chromatic_four_iff": 2,
+      "OrderedC5.interval_color_critical": 3,
+      "OrderedC5.ordered_turan_number": 4,
+      "OrderedC5.excess_formula": 1,
+      "OrderedC5.path_construction": 1,
+      "OrderedC5.star_construction": 1,
+      "OrderedC5.deletion_triangle_one": 4,
+      "OrderedC5.deletion_triangle_two": 4,
+      "OrderedC5.upper_bound": 3,
+      "OrderedC5.turan_reverse": 5
+    },
+    "witness_coverage": {
+      "OrderedC5.patterns_are_five_cycles": "inapplicable",
+      "OrderedC5.interval_chromatic_four_iff": "required",
+      "OrderedC5.interval_color_critical": "required",
+      "OrderedC5.ordered_turan_number": "required",
+      "OrderedC5.excess_formula": "inapplicable",
+      "OrderedC5.path_construction": "inapplicable",
+      "OrderedC5.star_construction": "inapplicable",
+      "OrderedC5.deletion_triangle_one": "required",
+      "OrderedC5.deletion_triangle_two": "required",
+      "OrderedC5.upper_bound": "required",
+      "OrderedC5.turan_reverse": "required"
+    },
+    "nonvacuity": {
+      "OrderedC5.patterns_are_five_cycles": "True",
+      "OrderedC5.interval_chromatic_four_iff": "∃ (H : OrderedC5.OrderedGraph 5), ∃ (hH : OrderedC5.IsFiveCycle H), True",
+      "OrderedC5.interval_color_critical": "∃ (H : OrderedC5.OrderedGraph 5), ∃ (hH : OrderedC5.IsFiveCycle H), ∃ (h4 : OrderedC5.IsIntervalChromaticNumber H 4), True",
+      "OrderedC5.ordered_turan_number": "∃ (n : Nat), ∃ (H : OrderedC5.OrderedGraph 5), ∃ (hH : OrderedC5.IsFiveCycle H), ∃ (h4 : OrderedC5.IsIntervalChromaticNumber H 4), True",
+      "OrderedC5.excess_formula": "∃ (n : Nat), True",
+      "OrderedC5.path_construction": "∃ (n : Nat), True",
+      "OrderedC5.star_construction": "∃ (n : Nat), True",
+      "OrderedC5.deletion_triangle_one": "∃ (n : Nat), ∃ (G : OrderedC5.OrderedGraph n), ∃ (h : ¬OrderedC5.Contains OrderedC5.H₁ G), ∃ (hK : ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d), True",
+      "OrderedC5.deletion_triangle_two": "∃ (n : Nat), ∃ (G : OrderedC5.OrderedGraph n), ∃ (h : ¬OrderedC5.Contains OrderedC5.H₂ G), ∃ (hK : ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d), True",
+      "OrderedC5.upper_bound": "∃ (n : Nat), ∃ (G : OrderedC5.OrderedGraph n), ∃ (h : ¬OrderedC5.Contains OrderedC5.H₁ G ∨ ¬OrderedC5.Contains OrderedC5.H₂ G), True",
+      "OrderedC5.turan_reverse": "∃ (n : Nat), ∃ (k : Nat), ∃ (m : Nat), ∃ (H : OrderedC5.OrderedGraph k), ∃ (h : OrderedC5.IsOrderedTuranNumber n H m), True"
+    },
+    "witnesses": {
+      "OrderedC5.deletion_triangle_one": [
+        "OrderedC5Sanity.deletion_triangle_one_nonvacuous"
+      ],
+      "OrderedC5.deletion_triangle_two": [
+        "OrderedC5Sanity.deletion_triangle_two_nonvacuous"
+      ],
+      "OrderedC5.excess_formula": [],
+      "OrderedC5.interval_chromatic_four_iff": [
+        "OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous"
+      ],
+      "OrderedC5.interval_color_critical": [
+        "OrderedC5Sanity.interval_color_critical_nonvacuous"
+      ],
+      "OrderedC5.ordered_turan_number": [
+        "OrderedC5Sanity.ordered_turan_number_nonvacuous"
+      ],
+      "OrderedC5.path_construction": [],
+      "OrderedC5.patterns_are_five_cycles": [],
+      "OrderedC5.star_construction": [],
+      "OrderedC5.turan_reverse": [
+        "OrderedC5Sanity.turan_reverse_nonvacuous"
+      ],
+      "OrderedC5.upper_bound": [
+        "OrderedC5Sanity.upper_bound_nonvacuous"
+      ]
+    },
+    "surface": [
+      "OrderedC5.OrderedGraph",
+      "OrderedC5.OrderedGraph.mk",
+      "OrderedC5.H₂rev",
+      "OrderedC5.ofEdges",
+      "OrderedC5.H₂",
+      "OrderedC5.H₁",
+      "OrderedC5.IsFiveCycle",
+      "OrderedC5.IsIntervalChromaticNumber",
+      "OrderedC5.IntervalColorable",
+      "OrderedC5.OrderedGraph.deleteEdge",
+      "OrderedC5.IsOrderedTuranNumber",
+      "OrderedC5.OrderedGraph.edgeCount",
+      "OrderedC5.Contains",
+      "OrderedC5.pathGraph",
+      "OrderedC5.instDecidableSplit",
+      "OrderedC5.Split",
+      "OrderedC5.pathRel",
+      "OrderedC5.starGraph",
+      "OrderedC5.starRel",
+      "OrderedC5.IsK4",
+      "OrderedC5.OrderedGraph.reverse"
+    ],
+    "domain_model_surface": [
+      "OrderedC5.OrderedGraph",
+      "OrderedC5.H₂rev",
+      "OrderedC5.ofEdges",
+      "OrderedC5.H₂",
+      "OrderedC5.H₁",
+      "OrderedC5.IsFiveCycle",
+      "OrderedC5.IsIntervalChromaticNumber",
+      "OrderedC5.IntervalColorable",
+      "OrderedC5.OrderedGraph.deleteEdge",
+      "OrderedC5.IsOrderedTuranNumber",
+      "OrderedC5.OrderedGraph.edgeCount",
+      "OrderedC5.Contains",
+      "OrderedC5.pathGraph",
+      "OrderedC5.Split",
+      "OrderedC5.pathRel",
+      "OrderedC5.starGraph",
+      "OrderedC5.starRel",
+      "OrderedC5.IsK4",
+      "OrderedC5.OrderedGraph.reverse"
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsFiveCycle",
+          "OrderedC5Sanity.plainCycle"
+        ],
+        "name": "OrderedC5Sanity.plainCycle_cycle",
+        "statement": "OrderedC5.IsFiveCycle OrderedC5Sanity.plainCycle"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.starRel"
+        ],
+        "name": "OrderedC5Sanity.starRel_no",
+        "statement": "¬OrderedC5.starRel 2 3 3 4 = true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsK4",
+          "OrderedC5.pathGraph"
+        ],
+        "name": "OrderedC5Sanity.isK4_yes",
+        "statement": "OrderedC5.IsK4 (OrderedC5.pathGraph 7 2 3) 0 2 3 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.starRel"
+        ],
+        "name": "OrderedC5Sanity.starRel_yes",
+        "statement": "OrderedC5.starRel 2 3 2 4 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsFiveCycle",
+          "OrderedC5.H₂"
+        ],
+        "name": "OrderedC5Sanity.fiveCycle_yes",
+        "statement": "OrderedC5.IsFiveCycle OrderedC5.H₂"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.pathGraph"
+        ],
+        "name": "OrderedC5Sanity.pathGraph_yes",
+        "statement": "(OrderedC5.pathGraph 7 2 3).adj 3 4 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.IsOrderedTuranNumber",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.turan_no",
+        "statement": "¬OrderedC5.IsOrderedTuranNumber 7 OrderedC5.H₁ 19"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.IsK4",
+          "OrderedC5.pathGraph"
+        ],
+        "name": "OrderedC5Sanity.isK4_no",
+        "statement": "¬OrderedC5.IsK4 (OrderedC5.pathGraph 7 2 3) 0 2 4 5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.OrderedGraph.adj"
+        ],
+        "name": "OrderedC5Sanity.graph_no",
+        "statement": "¬∃ (G : OrderedC5.OrderedGraph 1), G.adj 0 0 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.IntervalColorable",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.colorable_no",
+        "statement": "¬OrderedC5.IntervalColorable OrderedC5.H₁ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.ofEdges"
+        ],
+        "name": "OrderedC5Sanity.ofEdges_no",
+        "statement": "¬(OrderedC5.ofEdges 3 [(0, 1)]).adj 0 2 = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.Split"
+        ],
+        "name": "OrderedC5Sanity.split_yes",
+        "statement": "OrderedC5.Split 2 3 0 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.Contains",
+          "OrderedC5.H₂",
+          "OrderedC5.IsK4"
+        ],
+        "name": "OrderedC5Sanity.deletion_triangle_two_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (G : OrderedC5.OrderedGraph n), ∃ (x : ¬OrderedC5.Contains OrderedC5.H₂ G), ∃ (x : ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsIntervalChromaticNumber",
+          "OrderedC5.H₂"
+        ],
+        "name": "OrderedC5Sanity.chromatic_yes",
+        "statement": "OrderedC5.IsIntervalChromaticNumber OrderedC5.H₂ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.one_no",
+        "statement": "¬OrderedC5.H₁.adj 1 4 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.IsIntervalChromaticNumber",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.chromatic_no",
+        "statement": "¬OrderedC5.IsIntervalChromaticNumber OrderedC5.H₁ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.edgeCount",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.edgeCount_yes",
+        "statement": "OrderedC5.H₁.edgeCount = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.Contains",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.contains_yes",
+        "statement": "OrderedC5.Contains OrderedC5.H₁ OrderedC5.H₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.Contains",
+          "OrderedC5.H₁",
+          "OrderedC5.H₂"
+        ],
+        "name": "OrderedC5Sanity.upper_bound_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (G : OrderedC5.OrderedGraph n), ∃ (x : ¬OrderedC5.Contains OrderedC5.H₁ G ∨ ¬OrderedC5.Contains OrderedC5.H₂ G), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.OrderedGraph.reverse",
+          "OrderedC5.H₂",
+          "OrderedC5.H₂rev"
+        ],
+        "name": "OrderedC5Sanity.reverse_yes",
+        "statement": "OrderedC5.H₂.reverse = OrderedC5.H₂rev"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.OrderedGraph.reverse",
+          "OrderedC5.H₁",
+          "OrderedC5.H₂"
+        ],
+        "name": "OrderedC5Sanity.reverse_no",
+        "statement": "OrderedC5.H₁.reverse ≠ OrderedC5.H₂"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.Contains",
+          "OrderedC5.H₁",
+          "OrderedC5.IsK4"
+        ],
+        "name": "OrderedC5Sanity.deletion_triangle_one_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (G : OrderedC5.OrderedGraph n), ∃ (x : ¬OrderedC5.Contains OrderedC5.H₁ G), ∃ (x : ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.H₂rev"
+        ],
+        "name": "OrderedC5Sanity.two_rev_yes",
+        "statement": "OrderedC5.H₂rev.adj 0 3 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.IsFiveCycle",
+          "OrderedC5.IsIntervalChromaticNumber"
+        ],
+        "name": "OrderedC5Sanity.ordered_turan_number_nonvacuous",
+        "statement": "∃ (x : Nat), ∃ (H : OrderedC5.OrderedGraph 5), ∃ (x : OrderedC5.IsFiveCycle H), ∃ (x : OrderedC5.IsIntervalChromaticNumber H 4), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.pathRel"
+        ],
+        "name": "OrderedC5Sanity.pathRel_no",
+        "statement": "¬OrderedC5.pathRel 2 3 2 4 = true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.pathGraph"
+        ],
+        "name": "OrderedC5Sanity.pathGraph_no",
+        "statement": "¬(OrderedC5.pathGraph 7 2 3).adj 2 4 = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.Split"
+        ],
+        "name": "OrderedC5Sanity.split_no",
+        "statement": "¬OrderedC5.Split 2 3 2 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.H₂"
+        ],
+        "name": "OrderedC5Sanity.two_no",
+        "statement": "¬OrderedC5.H₂.adj 1 3 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.H₂rev"
+        ],
+        "name": "OrderedC5Sanity.two_rev_no",
+        "statement": "¬OrderedC5.H₂rev.adj 0 2 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsIntervalChromaticNumber",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.chromatic_one",
+        "statement": "OrderedC5.IsIntervalChromaticNumber OrderedC5.H₁ 4"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.starGraph"
+        ],
+        "name": "OrderedC5Sanity.starGraph_no",
+        "statement": "¬(OrderedC5.starGraph 7 2 3).adj 3 4 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.OrderedGraph.adj"
+        ],
+        "name": "OrderedC5Sanity.graph_yes",
+        "statement": "∃ (G : OrderedC5.OrderedGraph 2), G.adj 0 1 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.IsFiveCycle",
+          "OrderedC5.IsIntervalChromaticNumber"
+        ],
+        "name": "OrderedC5Sanity.interval_color_critical_nonvacuous",
+        "statement": "∃ (H : OrderedC5.OrderedGraph 5), ∃ (x : OrderedC5.IsFiveCycle H), ∃ (x : OrderedC5.IsIntervalChromaticNumber H 4), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.edgeCount",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.edgeCount_no",
+        "statement": "OrderedC5.H₁.edgeCount ≠ 10"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsOrderedTuranNumber",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.excess_formula_nonvacuous",
+        "statement": "OrderedC5.IsOrderedTuranNumber 7 OrderedC5.H₁ (7 ^ 2 / 3 + (7 - 1) / 3)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IntervalColorable",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.colorable_yes",
+        "statement": "OrderedC5.IntervalColorable OrderedC5.H₁ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.edgeCount",
+          "OrderedC5.OrderedGraph.deleteEdge",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.deleteEdge_yes",
+        "statement": "(OrderedC5.H₁.deleteEdge 1 0).edgeCount = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsFiveCycle",
+          "OrderedC5.H₁",
+          "OrderedC5.IsIntervalChromaticNumber",
+          "OrderedC5Sanity.plainCycle"
+        ],
+        "name": "OrderedC5Sanity.interval_chromatic_four_iff_both_sides",
+        "statement": "(OrderedC5.IsFiveCycle OrderedC5.H₁ ∧ OrderedC5.IsIntervalChromaticNumber OrderedC5.H₁ 4) ∧ OrderedC5.IsFiveCycle OrderedC5Sanity.plainCycle ∧ ¬OrderedC5.IsIntervalChromaticNumber OrderedC5Sanity.plainCycle 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.IsOrderedTuranNumber"
+        ],
+        "name": "OrderedC5Sanity.turan_reverse_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (k : Nat), ∃ (m : Nat), ∃ (H : OrderedC5.OrderedGraph k), ∃ (x : OrderedC5.IsOrderedTuranNumber n H m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsFiveCycle",
+          "OrderedC5Sanity.plainCycle",
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.H₁",
+          "OrderedC5.H₂",
+          "OrderedC5.H₂rev"
+        ],
+        "name": "OrderedC5Sanity.patterns_are_five_cycles_nonvacuous",
+        "statement": "OrderedC5.IsFiveCycle OrderedC5Sanity.plainCycle ∧ OrderedC5Sanity.plainCycle ≠ OrderedC5.H₁ ∧ OrderedC5Sanity.plainCycle ≠ OrderedC5.H₂ ∧ OrderedC5Sanity.plainCycle ≠ OrderedC5.H₂rev"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.OrderedGraph.deleteEdge",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.deleteEdge_no",
+        "statement": "¬(OrderedC5.H₁.deleteEdge 0 1).adj 1 0 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.IsFiveCycle",
+          "OrderedC5.ofEdges"
+        ],
+        "name": "OrderedC5Sanity.fiveCycle_no",
+        "statement": "¬OrderedC5.IsFiveCycle (OrderedC5.ofEdges 5 [(0, 1)])"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.pathRel"
+        ],
+        "name": "OrderedC5Sanity.pathRel_yes",
+        "statement": "OrderedC5.pathRel 2 3 3 4 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.one_yes",
+        "statement": "OrderedC5.H₁.adj 1 3 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5.IsFiveCycle"
+        ],
+        "name": "OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous",
+        "statement": "∃ (H : OrderedC5.OrderedGraph 5), ∃ (x : OrderedC5.IsFiveCycle H), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.Contains",
+          "OrderedC5.H₁",
+          "OrderedC5.pathGraph",
+          "OrderedC5.OrderedGraph.edgeCount"
+        ],
+        "name": "OrderedC5Sanity.path_construction_nonvacuous",
+        "statement": "¬OrderedC5.Contains OrderedC5.H₁ (OrderedC5.pathGraph 7 2 3) ∧ (OrderedC5.pathGraph 7 2 3).edgeCount = 18"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph",
+          "OrderedC5Sanity.plainCycle",
+          "OrderedC5.H₁",
+          "OrderedC5.H₂",
+          "OrderedC5.H₂rev"
+        ],
+        "name": "OrderedC5Sanity.plainCycle_not_pattern",
+        "statement": "OrderedC5Sanity.plainCycle ≠ OrderedC5.H₁ ∧ OrderedC5Sanity.plainCycle ≠ OrderedC5.H₂ ∧ OrderedC5Sanity.plainCycle ≠ OrderedC5.H₂rev"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.H₂"
+        ],
+        "name": "OrderedC5Sanity.two_yes",
+        "statement": "OrderedC5.H₂.adj 1 4 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.Contains",
+          "OrderedC5.H₂",
+          "OrderedC5.starGraph",
+          "OrderedC5.OrderedGraph.edgeCount"
+        ],
+        "name": "OrderedC5Sanity.star_construction_nonvacuous",
+        "statement": "¬OrderedC5.Contains OrderedC5.H₂ (OrderedC5.starGraph 7 2 3) ∧ (OrderedC5.starGraph 7 2 3).edgeCount = 18"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OrderedC5.Contains",
+          "OrderedC5.H₁",
+          "OrderedC5.H₂"
+        ],
+        "name": "OrderedC5Sanity.contains_no",
+        "statement": "¬OrderedC5.Contains OrderedC5.H₁ OrderedC5.H₂"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.ofEdges"
+        ],
+        "name": "OrderedC5Sanity.ofEdges_yes",
+        "statement": "(OrderedC5.ofEdges 3 [(0, 1)]).adj 1 0 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.IsOrderedTuranNumber",
+          "OrderedC5.H₁"
+        ],
+        "name": "OrderedC5Sanity.turan_yes",
+        "statement": "OrderedC5.IsOrderedTuranNumber 7 OrderedC5.H₁ 18"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OrderedC5.OrderedGraph.adj",
+          "OrderedC5.starGraph"
+        ],
+        "name": "OrderedC5Sanity.starGraph_yes",
+        "statement": "(OrderedC5.starGraph 7 2 3).adj 2 4 = true"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "OrderedC5Sanity.chromatic_one",
+        "OrderedC5Sanity.chromatic_yes",
+        "OrderedC5Sanity.colorable_yes",
+        "OrderedC5Sanity.contains_yes",
+        "OrderedC5Sanity.deleteEdge_yes",
+        "OrderedC5Sanity.edgeCount_yes",
+        "OrderedC5Sanity.excess_formula_nonvacuous",
+        "OrderedC5Sanity.fiveCycle_yes",
+        "OrderedC5Sanity.graph_yes",
+        "OrderedC5Sanity.interval_chromatic_four_iff_both_sides",
+        "OrderedC5Sanity.isK4_yes",
+        "OrderedC5Sanity.ofEdges_yes",
+        "OrderedC5Sanity.one_yes",
+        "OrderedC5Sanity.pathGraph_yes",
+        "OrderedC5Sanity.pathRel_yes",
+        "OrderedC5Sanity.path_construction_nonvacuous",
+        "OrderedC5Sanity.patterns_are_five_cycles_nonvacuous",
+        "OrderedC5Sanity.plainCycle_cycle",
+        "OrderedC5Sanity.plainCycle_not_pattern",
+        "OrderedC5Sanity.reverse_yes",
+        "OrderedC5Sanity.split_yes",
+        "OrderedC5Sanity.starGraph_yes",
+        "OrderedC5Sanity.starRel_yes",
+        "OrderedC5Sanity.star_construction_nonvacuous",
+        "OrderedC5Sanity.turan_yes",
+        "OrderedC5Sanity.two_rev_yes",
+        "OrderedC5Sanity.two_yes"
+      ],
+      "negative": [
+        "OrderedC5Sanity.chromatic_no",
+        "OrderedC5Sanity.colorable_no",
+        "OrderedC5Sanity.contains_no",
+        "OrderedC5Sanity.deleteEdge_no",
+        "OrderedC5Sanity.edgeCount_no",
+        "OrderedC5Sanity.fiveCycle_no",
+        "OrderedC5Sanity.graph_no",
+        "OrderedC5Sanity.isK4_no",
+        "OrderedC5Sanity.ofEdges_no",
+        "OrderedC5Sanity.one_no",
+        "OrderedC5Sanity.pathGraph_no",
+        "OrderedC5Sanity.pathRel_no",
+        "OrderedC5Sanity.reverse_no",
+        "OrderedC5Sanity.split_no",
+        "OrderedC5Sanity.starGraph_no",
+        "OrderedC5Sanity.starRel_no",
+        "OrderedC5Sanity.turan_no",
+        "OrderedC5Sanity.two_no",
+        "OrderedC5Sanity.two_rev_no"
+      ]
+    }
+  },
+  "omitted_internal_source_files": 1,
+  "source_doc_sha256": "ff5cda50ce7ff6ea9033ac0fa987114de26aa060ea315df405efc7d568d9fda4"
+}

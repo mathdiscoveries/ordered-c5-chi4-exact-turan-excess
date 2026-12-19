@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OrderedC5.patterns_are_five_cycles",
+    "OrderedC5.interval_chromatic_four_iff",
+    "OrderedC5.interval_color_critical",
+    "OrderedC5.ordered_turan_number",
+    "OrderedC5.excess_formula",
+    "OrderedC5.path_construction",
+    "OrderedC5.star_construction",
+    "OrderedC5.deletion_triangle_one",
+    "OrderedC5.deletion_triangle_two",
+    "OrderedC5.upper_bound",
+    "OrderedC5.turan_reverse"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

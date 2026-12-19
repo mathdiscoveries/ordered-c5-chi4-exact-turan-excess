@@ -1,0 +1,346 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OrderedC5.Contains",
+      "type": "{k n : Nat} → OrderedC5.OrderedGraph k → OrderedC5.OrderedGraph n → Prop",
+      "value": "fun {k n : Nat} (H : OrderedC5.OrderedGraph k) (G : OrderedC5.OrderedGraph n) =>\n  ∃ (φ : Fin k → Fin n),\n    (∀ (i j : Fin k), i < j → φ i < φ j) ∧ ∀ (i j : Fin k), H.adj i j = true → G.adj (φ i) (φ j) = true"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.H₁",
+      "type": "OrderedC5.OrderedGraph 5",
+      "value": "OrderedC5.ofEdges 5 [(0, 1), (0, 2), (1, 3), (2, 4), (3, 4)]"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.H₂",
+      "type": "OrderedC5.OrderedGraph 5",
+      "value": "OrderedC5.ofEdges 5 [(0, 1), (0, 2), (1, 4), (2, 3), (3, 4)]"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.H₂rev",
+      "type": "OrderedC5.OrderedGraph 5",
+      "value": "OrderedC5.ofEdges 5 [(0, 1), (0, 3), (1, 2), (2, 4), (3, 4)]"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.IntervalColorable",
+      "type": "{k : Nat} → OrderedC5.OrderedGraph k → Nat → Prop",
+      "value": "fun {k : Nat} (H : OrderedC5.OrderedGraph k) (r : Nat) =>\n  ∃ (c : Fin k → Fin r), (∀ (i j : Fin k), i ≤ j → c i ≤ c j) ∧ ∀ (i j : Fin k), H.adj i j = true → c i ≠ c j"
+    },
+    {
+      "equations": [
+        {
+          "name": "OrderedC5.IsFiveCycle.eq_1",
+          "statement": "∀ (H : OrderedC5.OrderedGraph 5), OrderedC5.IsFiveCycle H = ∃ (σ : Fin 5 → Fin 5), (∀ (i j : Fin 5), σ i = σ j → i = j) ∧ ∀ (i j : Fin 5), H.adj (σ i) (σ j) = true ↔ j = i + 1 ∨ i = j + 1"
+        }
+      ],
+      "kind": "def",
+      "name": "OrderedC5.IsFiveCycle",
+      "type": "OrderedC5.OrderedGraph 5 → Prop",
+      "value": "fun (H : OrderedC5.OrderedGraph 5) =>\n  ∃ (σ : Fin 5 → Fin 5),\n    (∀ (i j : Fin 5), σ i = σ j → i = j) ∧ ∀ (i j : Fin 5), H.adj (σ i) (σ j) = true ↔ j = i + 1 ∨ i = j + 1"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.IsIntervalChromaticNumber",
+      "type": "{k : Nat} → OrderedC5.OrderedGraph k → Nat → Prop",
+      "value": "fun {k : Nat} (H : OrderedC5.OrderedGraph k) (r : Nat) =>\n  OrderedC5.IntervalColorable H r ∧ ∀ (s : Nat), s < r → ¬OrderedC5.IntervalColorable H s"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.IsK4",
+      "type": "{n : Nat} → OrderedC5.OrderedGraph n → Fin n → Fin n → Fin n → Fin n → Prop",
+      "value": "fun {n : Nat} (G : OrderedC5.OrderedGraph n) (a b c d : Fin n) =>\n  (a < b ∧ b < c ∧ c < d) ∧\n    (G.adj a b = true ∧ G.adj a c = true ∧ G.adj a d = true) ∧ G.adj b c = true ∧ G.adj b d = true ∧ G.adj c d = true"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.IsOrderedTuranNumber",
+      "type": "{k : Nat} → Nat → OrderedC5.OrderedGraph k → Nat → Prop",
+      "value": "fun {k : Nat} (n : Nat) (H : OrderedC5.OrderedGraph k) (m : Nat) =>\n  (∃ (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains H G ∧ G.edgeCount = m) ∧\n    ∀ (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains H G → G.edgeCount ≤ m"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "adj",
+              "type": "Fin n → Fin n → Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "symm",
+              "type": "∀ (i j : Fin n), adj i j = adj j i"
+            },
+            {
+              "binder": "explicit",
+              "name": "irrefl",
+              "type": "∀ (i : Fin n), adj i i = false"
+            }
+          ],
+          "name": "OrderedC5.OrderedGraph.mk",
+          "type": "{n : Nat} →\n  (adj : Fin n → Fin n → Bool) →\n    (∀ (i j : Fin n), adj i j = adj j i) → (∀ (i : Fin n), adj i i = false) → OrderedC5.OrderedGraph n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "adj",
+          "projection": "OrderedC5.OrderedGraph.adj",
+          "type": "Fin n → Fin n → Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "symm",
+          "projection": "OrderedC5.OrderedGraph.symm",
+          "type": "∀ (i j : Fin n), adj i j = adj j i"
+        },
+        {
+          "binder": "explicit",
+          "name": "irrefl",
+          "projection": "OrderedC5.OrderedGraph.irrefl",
+          "type": "∀ (i : Fin n), adj i i = false"
+        }
+      ],
+      "kind": "structure",
+      "name": "OrderedC5.OrderedGraph",
+      "type": "Nat → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "OrderedC5.OrderedGraph.deleteEdge.eq_1",
+          "statement": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n) (a b : Fin n), G.deleteEdge a b = { adj := fun (i j : Fin n) => G.adj i j && !decide (i = a ∧ j = b ∨ i = b ∧ j = a), symm := ⋯, irrefl := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "OrderedC5.OrderedGraph.deleteEdge",
+      "type": "{n : Nat} → OrderedC5.OrderedGraph n → Fin n → Fin n → OrderedC5.OrderedGraph n",
+      "value": "fun {n : Nat} (G : OrderedC5.OrderedGraph n) (a b : Fin n) =>\n  { adj := fun (i j : Fin n) => G.adj i j && !decide (i = a ∧ j = b ∨ i = b ∧ j = a), symm := ⋯, irrefl := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.OrderedGraph.edgeCount",
+      "type": "{n : Nat} → OrderedC5.OrderedGraph n → Nat",
+      "value": "fun {n : Nat} (G : OrderedC5.OrderedGraph n) =>\n  (List.map (fun (i : Fin n) => List.countP (fun (j : Fin n) => decide (i < j) && G.adj i j) (List.finRange n))\n      (List.finRange n)).sum"
+    },
+    {
+      "equations": [
+        {
+          "name": "OrderedC5.OrderedGraph.reverse.eq_1",
+          "statement": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), G.reverse = { adj := fun (i j : Fin n) => G.adj i.rev j.rev, symm := ⋯, irrefl := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "OrderedC5.OrderedGraph.reverse",
+      "type": "{n : Nat} → OrderedC5.OrderedGraph n → OrderedC5.OrderedGraph n",
+      "value": "fun {n : Nat} (G : OrderedC5.OrderedGraph n) =>\n  { adj := fun (i j : Fin n) => G.adj i.rev j.rev, symm := ⋯, irrefl := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.Split",
+      "type": "Nat → Nat → Nat → Nat → Prop",
+      "value": "fun (a b i j : Nat) => i < a ∧ a ≤ j ∨ i < a + b ∧ a + b ≤ j"
+    },
+    {
+      "equations": [
+        {
+          "name": "OrderedC5.instDecidableSplit.eq_1",
+          "statement": "∀ (a b i j : Nat), OrderedC5.instDecidableSplit a b i j = { decide := decide (i < a ∧ a ≤ j) || decide (i < a + b ∧ a + b ≤ j), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "OrderedC5.instDecidableSplit",
+      "type": "(a b i j : Nat) → Decidable (OrderedC5.Split a b i j)",
+      "value": "fun (a b i j : Nat) => { decide := decide (i < a ∧ a ≤ j) || decide (i < a + b ∧ a + b ≤ j), reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "OrderedC5.ofEdges.eq_1",
+          "statement": "∀ (n : Nat) (L : List (Fin n × Fin n)), OrderedC5.ofEdges n L = { adj := fun (i j : Fin n) => decide (i ≠ j ∧ ((i, j) ∈ L ∨ (j, i) ∈ L)), symm := ⋯, irrefl := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "OrderedC5.ofEdges",
+      "type": "(n : Nat) → List (Fin n × Fin n) → OrderedC5.OrderedGraph n",
+      "value": "fun (n : Nat) (L : List (Fin n × Fin n)) =>\n  { adj := fun (i j : Fin n) => decide (i ≠ j ∧ ((i, j) ∈ L ∨ (j, i) ∈ L)), symm := ⋯, irrefl := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "OrderedC5.pathGraph.eq_1",
+          "statement": "∀ (n a b : Nat), OrderedC5.pathGraph n a b = { adj := fun (i j : Fin n) => OrderedC5.pathRel a b (↑i : Nat) (↑j : Nat), symm := ⋯, irrefl := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "OrderedC5.pathGraph",
+      "type": "(n : Nat) → Nat → Nat → OrderedC5.OrderedGraph n",
+      "value": "fun (n a b : Nat) => { adj := fun (i j : Fin n) => OrderedC5.pathRel a b ↑i ↑j, symm := ⋯, irrefl := ⋯ }",
+      "value_typed": "fun (n a b : Nat) => { adj := fun (i j : Fin n) => OrderedC5.pathRel a b (↑i : Nat) (↑j : Nat), symm := ⋯, irrefl := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.pathRel",
+      "type": "Nat → Nat → Nat → Nat → Bool",
+      "value": "fun (a b i j : Nat) =>\n  decide\n    (OrderedC5.Split a b i j ∨ OrderedC5.Split a b j i ∨ a ≤ i ∧ j = i + 1 ∧ j < a + b ∨ a ≤ j ∧ i = j + 1 ∧ i < a + b)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OrderedC5.starGraph.eq_1",
+          "statement": "∀ (n a b : Nat), OrderedC5.starGraph n a b = { adj := fun (i j : Fin n) => OrderedC5.starRel a b (↑i : Nat) (↑j : Nat), symm := ⋯, irrefl := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "OrderedC5.starGraph",
+      "type": "(n : Nat) → Nat → Nat → OrderedC5.OrderedGraph n",
+      "value": "fun (n a b : Nat) => { adj := fun (i j : Fin n) => OrderedC5.starRel a b ↑i ↑j, symm := ⋯, irrefl := ⋯ }",
+      "value_typed": "fun (n a b : Nat) => { adj := fun (i j : Fin n) => OrderedC5.starRel a b (↑i : Nat) (↑j : Nat), symm := ⋯, irrefl := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "OrderedC5.starRel",
+      "type": "Nat → Nat → Nat → Nat → Bool",
+      "value": "fun (a b i j : Nat) =>\n  decide (OrderedC5.Split a b i j ∨ OrderedC5.Split a b j i ∨ i = a ∧ a < j ∧ j < a + b ∨ j = a ∧ a < i ∧ i < a + b)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OrderedC5.excess_formula",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OrderedC5.excess_formula",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OrderedC5.ordered_turan_number",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OrderedC5.ordered_turan_number",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OrderedC5.path_construction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OrderedC5.path_construction",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OrderedC5.star_construction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OrderedC5.star_construction",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OrderedC5.upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OrderedC5.upper_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "theorems": [
+    {
+      "name": "OrderedC5.deletion_triangle_one",
+      "statement": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains OrderedC5.H₁ G → (∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d) → ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d ∧ ∀ (w : Fin n), w ≠ c → ¬(G.adj a w = true ∧ G.adj b w = true ∧ G.adj d w = true)",
+      "statement_sha256": "2356b3e81cc8cce756befb7b6d9fe3b73f9c368754132e0b1c99790db7f07c88"
+    },
+    {
+      "name": "OrderedC5.deletion_triangle_two",
+      "statement": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains OrderedC5.H₂ G → (∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d) → ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d ∧ ∀ (w : Fin n), w ≠ b → ¬(G.adj a w = true ∧ G.adj c w = true ∧ G.adj d w = true)",
+      "statement_sha256": "0edbd54d1f2f39f41a521341281e5d20aa0991311da68f9fcabc85076304269b"
+    },
+    {
+      "name": "OrderedC5.excess_formula",
+      "statement": "∀ (n : Nat), (n ^ 2 + n - 1) / 3 = n ^ 2 / 3 + (n - 1) / 3",
+      "statement_sha256": "d193bfadbc05370d5a8b20a0b3cdf1652d4826093c1237c26c3ef384af5ded64"
+    },
+    {
+      "name": "OrderedC5.interval_chromatic_four_iff",
+      "statement": "∀ (H : OrderedC5.OrderedGraph 5), OrderedC5.IsFiveCycle H → (OrderedC5.IsIntervalChromaticNumber H 4 ↔ H = OrderedC5.H₁ ∨ H = OrderedC5.H₂ ∨ H = OrderedC5.H₂rev)",
+      "statement_sha256": "0353ba4bfb4a26a179fb8348b2993b0d95b5212f38f8fb5054d475ee7ffbd507"
+    },
+    {
+      "name": "OrderedC5.interval_color_critical",
+      "statement": "∀ (H : OrderedC5.OrderedGraph 5), OrderedC5.IsFiveCycle H → OrderedC5.IsIntervalChromaticNumber H 4 → ∃ (a : Fin 5), ∃ (b : Fin 5), H.adj a b = true ∧ OrderedC5.IsIntervalChromaticNumber (H.deleteEdge a b) 3",
+      "statement_sha256": "ce5821bf45ec28073008c05757e255563909ea9107704919ff2d466579cadba7"
+    },
+    {
+      "name": "OrderedC5.ordered_turan_number",
+      "statement": "∀ (n : Nat) (H : OrderedC5.OrderedGraph 5), OrderedC5.IsFiveCycle H → OrderedC5.IsIntervalChromaticNumber H 4 → OrderedC5.IsOrderedTuranNumber n H ((n ^ 2 + n - 1) / 3)",
+      "statement_sha256": "da25b34573760b4f41327b9608b903aa3d9ebc1bc03619ca441f4d1faf0e852d"
+    },
+    {
+      "name": "OrderedC5.path_construction",
+      "statement": "∀ (n : Nat), (∀ (a b : Nat), ¬OrderedC5.Contains OrderedC5.H₁ (OrderedC5.pathGraph n a b)) ∧ (OrderedC5.pathGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3",
+      "statement_sha256": "609edab6cf6722575e76d758e56c9fb976adebe15ff234281d51ef48393e5b4e"
+    },
+    {
+      "name": "OrderedC5.patterns_are_five_cycles",
+      "statement": "(OrderedC5.IsFiveCycle OrderedC5.H₁ ∧ OrderedC5.IsFiveCycle OrderedC5.H₂ ∧ OrderedC5.IsFiveCycle OrderedC5.H₂rev) ∧ OrderedC5.H₁ ≠ OrderedC5.H₂ ∧ OrderedC5.H₁ ≠ OrderedC5.H₂rev ∧ OrderedC5.H₂ ≠ OrderedC5.H₂rev",
+      "statement_sha256": "f3b2859bb41e2072f2e801c7247b6958d50ed72a08e7286d342c6a57919b9b32"
+    },
+    {
+      "name": "OrderedC5.star_construction",
+      "statement": "∀ (n : Nat), (∀ (a b : Nat), ¬OrderedC5.Contains OrderedC5.H₂ (OrderedC5.starGraph n a b)) ∧ (OrderedC5.starGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3",
+      "statement_sha256": "d9a0d56fe0de1f4059a5ed0a4d9392a4930bd2922a5a4cc42c262858c3ef9c11"
+    },
+    {
+      "name": "OrderedC5.turan_reverse",
+      "statement": "∀ {n k m : Nat} {H : OrderedC5.OrderedGraph k}, OrderedC5.IsOrderedTuranNumber n H m → OrderedC5.IsOrderedTuranNumber n H.reverse m",
+      "statement_sha256": "383bf3c40c30ca8a57710254671e0d6230eae73a64c715c7abb1d065bc586c40"
+    },
+    {
+      "name": "OrderedC5.upper_bound",
+      "statement": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains OrderedC5.H₁ G ∨ ¬OrderedC5.Contains OrderedC5.H₂ G → G.edgeCount ≤ (n ^ 2 + n - 1) / 3",
+      "statement_sha256": "a70597ce54ca65275a37ac8fba90a5da67d9af7f7828d590be234b5150c4f2ed"
+    }
+  ]
+}

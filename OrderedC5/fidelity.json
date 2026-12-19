@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "target": "OrderedC5",
+  "source_doc": "report.md",
+  "sources_sha256": "29e3f49dc497c25e3855343a8de3db28a19490741c092a46a75f044d746805a6",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": "I compared the eleven English claims with the packet statements and twenty declarations, the frozen first reading and the back-translation. I checked the hypotheses against Sanity and examined the flagged arithmetic. I did not check proofs.",
+  "claims": [
+    {
+      "claim_id": "P0",
+      "informal_statement": "The ordered graphs H1, H2 and H2rev are 5-cycles and are pairwise distinct.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.patterns_are_five_cycles",
+      "lean_statement_sha256": "f3b2859bb41e2072f2e801c7247b6958d50ed72a08e7286d342c6a57919b9b32",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "T1",
+      "informal_statement": "An ordered 5-cycle has interval chromatic number 4 if and only if it is H1, H2 or H2rev.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "OrderedC5.interval_chromatic_four_iff",
+      "lean_statement_sha256": "0353ba4bfb4a26a179fb8348b2993b0d95b5212f38f8fb5054d475ee7ffbd507",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous"
+    },
+    {
+      "claim_id": "T2",
+      "informal_statement": "Every ordered 5-cycle of interval chromatic number 4 has an edge whose removal gives an ordered graph of interval chromatic number 3.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "OrderedC5.interval_color_critical",
+      "lean_statement_sha256": "ce5821bf45ec28073008c05757e255563909ea9107704919ff2d466579cadba7",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.interval_color_critical_nonvacuous"
+    },
+    {
+      "claim_id": "T3",
+      "informal_statement": "For every n >= 1 and every ordered 5-cycle H of interval chromatic number 4, ex_<(n, H) is the integer part of (n^2 + n - 1)/3.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "OrderedC5.ordered_turan_number",
+      "lean_statement_sha256": "da25b34573760b4f41327b9608b903aa3d9ebc1bc03619ca441f4d1faf0e852d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.ordered_turan_number_nonvacuous"
+    },
+    {
+      "claim_id": "T4",
+      "informal_statement": "For every n >= 1 the integer part of (n^2 + n - 1)/3 equals the integer part of n^2/3 plus the integer part of (n - 1)/3.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.excess_formula",
+      "lean_statement_sha256": "d193bfadbc05370d5a8b20a0b3cdf1652d4826093c1237c26c3ef384af5ded64",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "L1",
+      "informal_statement": "Fix nonnegative integers n, a, b >= 0, and partition [n] = {1, ..., n} into three contiguous (possibly empty) intervals I_1 := {v in [n] : v <= a}, I_2 := {v in [n] : a < v <= a + b} and I_3 := {v in [n] : v > a + b}. Let K(I_1, I_2, I_3) be the complete 3-partite ordered graph on [n] containing every pair {u, v} with u and v in distinct intervals. Define G_1(n; a, b) by adding to K(I_1, I_2, I_3) the consecutive path edges inside I_2, namely {{i, i + 1} : i, i + 1 in I_2}. Set G_1(n) := G_1(n; floor(n/3), floor((n + 2)/3)) and f(n) := floor(max(0, n^2 + n - 1)/3). For every integer n >= 0 and all a, b >= 0, the ordered graph G_1(n; a, b) is H1-free, where H1 is the ordered graph on [5] with edges 12, 13, 24, 35, 45. Moreover, with balanced sizes a = floor(n/3) and b = floor((n + 2)/3), e(G_1(n)) = f(n), where e(G) is the number of edges of G.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.path_construction",
+      "lean_statement_sha256": "609edab6cf6722575e76d758e56c9fb976adebe15ff234281d51ef48393e5b4e",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "L2",
+      "informal_statement": "Fix nonnegative integers n, a, b >= 0, and partition [n] = {1, ..., n} into three contiguous (possibly empty) intervals I_1 := {v in [n] : v <= a}, I_2 := {v in [n] : a < v <= a + b} and I_3 := {v in [n] : v > a + b}. Let K(I_1, I_2, I_3) be the complete 3-partite ordered graph on [n] containing every pair {u, v} with u and v in distinct intervals. Define G_2(n; a, b) by adding to K(I_1, I_2, I_3) the left-centered star edge set {{a + 1, j} : j in I_2, j > a + 1} inside I_2 (empty when |I_2| <= 1, and rooted at m_2 := a + 1 whenever I_2 is nonempty). Set G_2(n) := G_2(n; floor(n/3), floor((n + 2)/3)) and f(n) := floor(max(0, n^2 + n - 1)/3). Whenever n >= 0 and a, b >= 0, the star-augmented graph G_2(n; a, b) avoids H2, the ordered graph on [5] with edges 12, 13, 25, 34, 45. Choosing the balanced split a = floor(n/3) and b = floor((n + 2)/3) yields e(G_2(n)) = f(n), where e(G) is the number of edges of G.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.star_construction",
+      "lean_statement_sha256": "d9a0d56fe0de1f4059a5ed0a4d9392a4930bd2922a5a4cc42c262858c3ef9c11",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "L3",
+      "informal_statement": "Let G be an H1-free ordered graph on [n] containing at least one 4-clique, where H1 is the ordered graph on [5] with edges 12, 13, 24, 35, 45. Then there exists a 4-clique Q = {x_1 < x_2 < x_3 < x_4} in G such that no vertex v in [n] \\ {x_3} is adjacent to all three vertices of T := {x_1, x_2, x_4}.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.deletion_triangle_one",
+      "lean_statement_sha256": "2356b3e81cc8cce756befb7b6d9fe3b73f9c368754132e0b1c99790db7f07c88",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_one_nonvacuous"
+    },
+    {
+      "claim_id": "L4",
+      "informal_statement": "If an ordered graph G on [n] avoids H2, the ordered graph on [5] with edges 12, 13, 25, 34, 45, and spans a 4-clique, then G contains a 4-clique Q = {x_1 < x_2 < x_3 < x_4} whose triangle T := {x_1, x_3, x_4} has no common neighbor outside {x_2}.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.deletion_triangle_two",
+      "lean_statement_sha256": "0edbd54d1f2f39f41a521341281e5d20aa0991311da68f9fcabc85076304269b",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_two_nonvacuous"
+    },
+    {
+      "claim_id": "L5",
+      "informal_statement": "Let f(n) := floor(max(0, n^2 + n - 1)/3), and let H1 and H2 be the ordered graphs on [5] with edges 12, 13, 24, 35, 45 and 12, 13, 25, 34, 45. For every integer n >= 0, every ordered graph G on [n] that is H1-free or H2-free satisfies e(G) <= f(n), where e(G) is the number of edges of G.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.upper_bound",
+      "lean_statement_sha256": "a70597ce54ca65275a37ac8fba90a5da67d9af7f7828d590be234b5150c4f2ed",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.upper_bound_nonvacuous"
+    },
+    {
+      "claim_id": "L6",
+      "informal_statement": "For all integers k, n, m >= 0 and every ordered graph H on [k], if H admits an H-free ordered graph on [n] with maximum edge count ex_<(n, H) = m, then ex_<(n, H^rev) = m, where the order-reversal H^rev is the ordered graph on [k] with edge set {{k + 1 - i, k + 1 - j} : {i, j} an edge of H}.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "OrderedC5.turan_reverse",
+      "lean_statement_sha256": "383bf3c40c30ca8a57710254671e0d6230eae73a64c715c7abb1d065bc586c40",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.turan_reverse_nonvacuous"
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "footgun_signoffs": [
+    {
+      "declaration": "OrderedC5.excess_formula",
+      "kind": "division_operator",
+      "justification": "Each division floors its own nonnegative numerator by 3. The two right-hand remainders sum to at most 2, so the two floors add to the left floor."
+    },
+    {
+      "declaration": "OrderedC5.excess_formula",
+      "kind": "nat_truncating_sub",
+      "justification": "Both n²+n−1 and n−1 are nonnegative for n≥1. At zero Lean clips both to zero, giving the documented extra equality 0 = 0 + 0."
+    },
+    {
+      "declaration": "OrderedC5.ordered_turan_number",
+      "kind": "division_operator",
+      "justification": "The maximum uses one quotient of the entire numerator by 3. For n≥1 this is the integer part in T3, for example 29 divided by 3 gives 9 at n=5."
+    },
+    {
+      "declaration": "OrderedC5.ordered_turan_number",
+      "kind": "nat_truncating_sub",
+      "justification": "For n≥1, n²+n≥2. Only the extra case n=0 clips the numerator to zero, the attained maximum on the empty host."
+    },
+    {
+      "declaration": "OrderedC5.path_construction",
+      "kind": "division_operator",
+      "justification": "For n=3q+r with r=0,1,2 the path split has a=q and b=q,q+1,q+1 respectively. The third quotient floors the full clipped numerator by 3 as in f(n)."
+    },
+    {
+      "declaration": "OrderedC5.path_construction",
+      "kind": "nat_truncating_sub",
+      "justification": "Subtracting 1 in Nat gives max(0,n²+n−1). At n=0 the middle path and cross pairs are empty, so the resulting count 0 agrees with L1."
+    },
+    {
+      "declaration": "OrderedC5.star_construction",
+      "kind": "division_operator",
+      "justification": "In the star construction n/3 rounds down and (n+2)/3 gives the ceiling of n/3. The edge quotient rounds down after the full numerator is formed. For n=7 these give 2,3 and 18."
+    },
+    {
+      "declaration": "OrderedC5.star_construction",
+      "kind": "nat_truncating_sub",
+      "justification": "The star count uses max(0,n²+n−1) before division. Only n=0 clips, where there is no center or edge and f(0)=0."
+    },
+    {
+      "declaration": "OrderedC5.upper_bound",
+      "kind": "division_operator",
+      "justification": "Division by positive 3 floors the nonnegative numerator. Since the left side counts edges in whole units, the bound uses exactly the specified integer cap, e.g. 9 at n=5."
+    },
+    {
+      "declaration": "OrderedC5.upper_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "At n=0 the host avoids both patterns and has zero edges. Nat subtraction yields the specified max with zero and hence 0 ≤ 0. For positive n it agrees with ordinary subtraction."
+    }
+  ],
+  "shipped_source_files": 10,
+  "omitted_internal_source_files": 1,
+  "source_doc_sha256": "ff5cda50ce7ff6ea9033ac0fa987114de26aa060ea315df405efc7d568d9fda4"
+}
