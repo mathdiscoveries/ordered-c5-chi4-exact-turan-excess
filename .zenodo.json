@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Ordered C5 Chi4 Exact Turan Excess",
-  "description": "Pure core Lean 4 (zero Mathlib imports) formalization (ordered-c5-chi4-exact-turan-excess; zero sorry, zero native_decide, standard axioms only in Solution.lean and the implementation library; Challenge.lean intentionally holds Comparator sorry placeholders). Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess",
+  "title": "Exact Ordered Turán Number of Interval-Chromatic-4 Ordered 5-Cycles",
+  "description": "Pure core Lean 4 (zero Mathlib imports) formalization determining the exact ordered Turán number of every interval-chromatic-4 ordered 5-cycle across all 11 compared theorems (zero sorry, zero native_decide, standard axioms only in the proved library). Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
