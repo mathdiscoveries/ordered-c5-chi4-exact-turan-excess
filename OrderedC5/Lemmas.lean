@@ -17,15 +17,19 @@ namespace OrderedC5
 
 variable {n : Nat}
 
-/-- **Path construction.** It contains no `H₁`, for any interval sizes, and for
-balanced sizes it has `⌊max(0, n² + n - 1)/3⌋` edges (0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`). -/
+/-- **Path construction.** It contains no `H₁`, for any interval sizes, and for the
+balanced split `(⌊n/3⌋, ⌈n/3⌉, ⌊(n + 1)/3⌋)` (middle interval of size `⌈n/3⌉ = ⌊(n + 2)/3⌋`,
+written `(n + 2) / 3` in `Nat`) it has `⌊max(0, n² + n - 1)/3⌋` edges
+(0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`). -/
 theorem path_construction (n : Nat) :
     (∀ a b, ¬ Contains H₁ (pathGraph n a b)) ∧
       (pathGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3 :=
   ⟨fun _ _ => (free_one_iff _).mpr (pathGraph_free n _ _), pathGraph_edges n⟩
 
-/-- **Star construction.** It contains no `H₂`, for any interval sizes, and for
-balanced sizes it has `⌊max(0, n² + n - 1)/3⌋` edges (0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`). -/
+/-- **Star construction.** It contains no `H₂`, for any interval sizes, and for the
+balanced split `(⌊n/3⌋, ⌈n/3⌉, ⌊(n + 1)/3⌋)` (middle interval of size `⌈n/3⌉ = ⌊(n + 2)/3⌋`,
+written `(n + 2) / 3` in `Nat`) it has `⌊max(0, n² + n - 1)/3⌋` edges
+(0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`). -/
 theorem star_construction (n : Nat) :
     (∀ a b, ¬ Contains H₂ (starGraph n a b)) ∧
       (starGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3 :=
