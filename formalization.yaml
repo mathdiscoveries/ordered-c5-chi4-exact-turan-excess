@@ -209,7 +209,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via OrderedC5/Verify.lean (Solution.lean and library modules use zero sorry outside Challenge.lean stubs, zero native_decide, and standard axioms only). An automated statement-fidelity assessment mapped the 11 formal Lean theorem statements against their informal mathematical statements, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from this archive). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via OrderedC5/Verify.lean (80 explicitly listed public library theorems, including all 11 compared theorems; Solution.lean re-exports OrderedC5, and OrderedC5/Sanity.lean is built separately; Solution.lean and library modules use zero sorry outside Challenge.lean stubs, zero native_decide, and standard axioms only). An automated statement-fidelity assessment mapped the 11 formal Lean theorem statements against their informal mathematical statements, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from this archive). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "OrderedC5"

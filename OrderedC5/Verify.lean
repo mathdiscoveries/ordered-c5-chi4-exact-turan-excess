@@ -7,7 +7,13 @@ module
 
 public import OrderedC5
 
-/-! Axiom footprint of every theorem, stated results first. -/
+/-!
+Axiom footprint of the 80 explicitly listed public library theorems imported
+from `OrderedC5` (the 11 compared theorems first, followed by 69 supporting
+library theorems; `OrderedC5/Sanity.lean`, compiler-generated auxiliary
+theorems, and `Solution.lean` are not separately queried here — `Solution.lean`
+re-exports `OrderedC5` verbatim).
+-/
 
 #print axioms OrderedC5.patterns_are_five_cycles
 #print axioms OrderedC5.interval_chromatic_four_iff
