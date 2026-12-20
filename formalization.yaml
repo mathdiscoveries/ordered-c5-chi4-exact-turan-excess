@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C35", "05C15"]
 
 sources:
-  - title: "Ordered C5 Chi4 Exact Turan Excess"
+  - title: "Exact Ordered Turán Number of Interval-Chromatic-4 Ordered 5-Cycles"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess"
