@@ -19,6 +19,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25464039",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess",
       "relation": "isSupplementTo",
       "resource_type": "other"

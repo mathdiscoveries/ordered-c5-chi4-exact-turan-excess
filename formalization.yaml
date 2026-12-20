@@ -18,12 +18,12 @@ sources:
   - title: "Exact Ordered Turán Number of Interval-Chromatic-4 Ordered 5-Cycles"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess"
+    id: "https://doi.org/10.5281/zenodo.25464039"
     type: paper
-    location: "https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess"
+    location: "https://doi.org/10.5281/zenodo.25464039"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess."
   - title: "On Turán-type problems and the abstract chromatic number"
     authors:
       - "D. Gerbner"
