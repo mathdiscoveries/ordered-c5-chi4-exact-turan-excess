@@ -3,7 +3,7 @@
   "discipline": "pure-math",
   "target": "OrderedC5",
   "source_doc": "report.md",
-  "sources_sha256": "51af5a2895b75fbd36751009adac1d52c5d8a9c823bea65b4bc41f5d3c2c51d7",
+  "sources_sha256": "5213ece9dbf64295ce59d0b89e4de804a925ef1acb8cab4af490584ab2684f62",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": "I compared the eleven English claims with the packet statements and twenty declarations, the frozen first reading and the back-translation. I checked the hypotheses against Sanity and examined the flagged arithmetic. I did not check proofs.",

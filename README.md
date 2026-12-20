@@ -21,7 +21,7 @@ chromatic number 4.
 - `OrderedC5/Lower.lean`: the constructions and their edge counts.
 - `OrderedC5/Main.lean`: main stated theorems (`patterns_are_five_cycles`, `ordered_turan_number`, `excess_formula`, `turan_reverse`) and supporting reductions.
 - `OrderedC5/Lemmas.lean`: the remaining five compared theorems in the form stated in the paper (`path_construction`, `star_construction`, `deletion_triangle_one`, `deletion_triangle_two`, `upper_bound`).
-- `OrderedC5/Verify.lean`: prints the kernel axioms used by the 80 explicitly listed public library theorems imported from `OrderedC5` (the 11 compared theorems first, followed by 69 supporting library theorems; `OrderedC5/Sanity.lean` and `Solution.lean` are not separately queried).
+- `OrderedC5/Verify.lean`: prints the kernel axioms used by the 80 explicitly listed public library theorems imported from `OrderedC5`, including all 11 compared theorems (`10` listed first plus `turan_reverse` at query `79`) and `69` supporting library theorems (`OrderedC5/Sanity.lean` and `Solution.lean` are not separately queried).
 - `OrderedC5/Sanity.lean`: witnesses for hypotheses and tests of definitions.
 
 ## Build and Check

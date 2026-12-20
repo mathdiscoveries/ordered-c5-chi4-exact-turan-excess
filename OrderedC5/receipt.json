@@ -24,7 +24,7 @@
   "sanity_file": "OrderedC5/Sanity.lean",
   "source_doc": "report.md",
   "source_files": 10,
-  "sources_sha256": "51af5a2895b75fbd36751009adac1d52c5d8a9c823bea65b4bc41f5d3c2c51d7",
+  "sources_sha256": "5213ece9dbf64295ce59d0b89e4de804a925ef1acb8cab4af490584ab2684f62",
   "per_file_sha256": {
     "OrderedC5.lean": "7839c9edac1a2965813891ed317b7cda6445402581f5f3deb71449bd58b67022",
     "OrderedC5/Classify.lean": "0affe39b41d777931928dceee9d0bd02efa0bdda3bc1f32a4c67848d2fed1bcd",
@@ -35,10 +35,10 @@
     "OrderedC5/Main.lean": "99a705f4926103ee307c775951c475ddd3401f1f7085b7ffc58c16406de5880f",
     "OrderedC5/Sanity.lean": "8895efbacea28b903eaec795d9eda7da1979bc460ae064c7288010a559285f21",
     "OrderedC5/Upper.lean": "933dfa048419059c5e860ae566148f13809c50aa2ca18c400b1c8fcb04f91f57",
-    "OrderedC5/Verify.lean": "fced60ae7d0680237ece98fd96b99f00d5107a2201c46e9d7b98f895f4a61be1"
+    "OrderedC5/Verify.lean": "1e7f242ec666af1d3c556b69c2fac1746450597d1e809d38426cee83bbc57491"
   },
   "inputs_sha256": {
-    "OrderedC5/Verify.lean": "fced60ae7d0680237ece98fd96b99f00d5107a2201c46e9d7b98f895f4a61be1",
+    "OrderedC5/Verify.lean": "1e7f242ec666af1d3c556b69c2fac1746450597d1e809d38426cee83bbc57491",
     "OrderedC5.lean": "7839c9edac1a2965813891ed317b7cda6445402581f5f3deb71449bd58b67022",
     "OrderedC5/Classify.lean": "0affe39b41d777931928dceee9d0bd02efa0bdda3bc1f32a4c67848d2fed1bcd",
     "OrderedC5/Defs.lean": "a326bf593a250040f8bbfad3e916e693736902da88030a09c88f11165f8c9805",
