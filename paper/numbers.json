@@ -1,0 +1,318 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "total_c5_count_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chi3_count_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chi4_count_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chi5_count_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chi4_exact_set",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h1_self_reverse",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_reversal_pair",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "critical_h1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "critical_h2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "critical_h2rev",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "k4_positions_all_five",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "constructions_all_verified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exhaustive_n1_to_n6_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sanity_declaration_census",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "constructions_n_max",
+      "note": "input_param: Upper n verified for G_1(n), G_2(n), and G_2(n)^rev avoidance",
+      "raw": "18"
+    },
+    {
+      "key": "exhaustive_n_max",
+      "note": "input_param: Upper n for exhaustive enumeration of all simple ordered graphs",
+      "raw": "6"
+    },
+    {
+      "key": "saturation_n_max",
+      "note": "input_param: Upper n checked for edge-maximality (saturation) of constructions",
+      "raw": "10"
+    },
+    {
+      "key": "table_n_max",
+      "note": "input_param: Upper n tabulated in the exact Turan values table",
+      "raw": "12"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "turan_values_rows": "1 & $(0,1,0)$ & 0 & 0 & 0 & --- \\\\\n2 & $(0,1,1)$ & 1 & 0 & 1 & 1 \\\\\n3 & $(1,1,1)$ & 3 & 0 & 3 & 3 \\\\\n4 & $(1,2,1)$ & 5 & 1 & 6 & 6 \\\\\n5 & $(1,2,2)$ & 8 & 1 & 9 & 9 \\\\\n6 & $(2,2,2)$ & 12 & 1 & 13 & 13 \\\\\n7 & $(2,3,2)$ & 16 & 2 & 18 & 18 \\\\\n8 & $(2,3,3)$ & 21 & 2 & 23 & 23 \\\\\n9 & $(3,3,3)$ & 27 & 2 & 29 & 29 \\\\\n10 & $(3,4,3)$ & 33 & 3 & 36 & 36 \\\\\n11 & $(3,4,4)$ & 40 & 3 & 43 & 43 \\\\\n12 & $(4,4,4)$ & 48 & 3 & 51 & 51 \\\\"
+  },
+  "values": {
+    "chi3_c5_count": {
+      "auxiliary": false,
+      "key": "chi3_c5_count",
+      "note": "Labeled ordered 5-cycles with chi_< = 3",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "chi4_c5_count": {
+      "auxiliary": false,
+      "key": "chi4_c5_count",
+      "note": "Labeled ordered 5-cycles with chi_< = 4",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "chi5_c5_count": {
+      "auxiliary": false,
+      "key": "chi5_c5_count",
+      "note": "Labeled ordered 5-cycles with chi_< = 5",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "constructions_n_max": {
+      "auxiliary": false,
+      "key": "constructions_n_max",
+      "note": "input_param: Upper n verified for G_1(n), G_2(n), and G_2(n)^rev avoidance",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "excess_n12": {
+      "auxiliary": false,
+      "key": "excess_n12",
+      "note": "floor((12-1)/3) = 3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "exhaustive_graphs_total": {
+      "auxiliary": false,
+      "key": "exhaustive_graphs_total",
+      "note": "Total simple ordered graphs on 1 <= n <= 6 exhaustively checked per pattern",
+      "ratio": null,
+      "raw": "33867",
+      "tex": "33{,}867",
+      "word": "thirty-three thousand eight hundred sixty-seven"
+    },
+    "exhaustive_n_max": {
+      "auxiliary": false,
+      "key": "exhaustive_n_max",
+      "note": "input_param: Upper n for exhaustive enumeration of all simple ordered graphs",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "ext_count_n5_h1": {
+      "auxiliary": false,
+      "key": "ext_count_n5_h1",
+      "note": "Number of extremal H_1-free ordered graphs on [5]",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "ext_count_n5_h2": {
+      "auxiliary": false,
+      "key": "ext_count_n5_h2",
+      "note": "Number of extremal H_2-free ordered graphs on [5]",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "ext_count_n6_h1": {
+      "auxiliary": false,
+      "key": "ext_count_n6_h1",
+      "note": "Number of extremal H_1-free ordered graphs on [6]",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "ext_count_n6_h2": {
+      "auxiliary": false,
+      "key": "ext_count_n6_h2",
+      "note": "Number of extremal H_2-free ordered graphs on [6]",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "f_n12": {
+      "auxiliary": false,
+      "key": "f_n12",
+      "note": "ex_<(12, H) = 51",
+      "ratio": null,
+      "raw": "51",
+      "tex": "51",
+      "word": "fifty-one"
+    },
+    "f_n5": {
+      "auxiliary": false,
+      "key": "f_n5",
+      "note": "ex_<(5, H) = 9",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "f_n6": {
+      "auxiliary": false,
+      "key": "f_n6",
+      "note": "ex_<(6, H) = 13",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "sanity_def_tests_pairs": {
+      "auxiliary": false,
+      "key": "sanity_def_tests_pairs",
+      "note": "Positive/negative definition-test pairs (19 _yes and 19 _no covering all 19 Defs.lean definitions) in OrderedC5/Sanity.lean",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "sanity_def_tests_total": {
+      "auxiliary": false,
+      "key": "sanity_def_tests_total",
+      "note": "Dedicated positive/negative definition tests (19 _yes + 19 _no) in OrderedC5/Sanity.lean",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "sanity_helper_lemmas": {
+      "auxiliary": false,
+      "key": "sanity_helper_lemmas",
+      "note": "Additional non-vacuity and calibration checks (4 unconditional _nonvacuous checks + 4 helper/calibration lemmas) in OrderedC5/Sanity.lean",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "sanity_hyp_witnesses": {
+      "auxiliary": false,
+      "key": "sanity_hyp_witnesses",
+      "note": "Conditional hypothesis-satisfiability witnesses (_nonvacuous) in OrderedC5/Sanity.lean matching OrderedC5/receipt.json",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "sanity_total_decls": {
+      "auxiliary": false,
+      "key": "sanity_total_decls",
+      "note": "Total theorem declarations in OrderedC5/Sanity.lean (38 tests + 7 conditional witnesses + 8 additional checks)",
+      "ratio": null,
+      "raw": "53",
+      "tex": "53",
+      "word": "fifty-three"
+    },
+    "saturation_n_max": {
+      "auxiliary": false,
+      "key": "saturation_n_max",
+      "note": "input_param: Upper n checked for edge-maximality (saturation) of constructions",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "saturation_non_edges": {
+      "auxiliary": false,
+      "key": "saturation_non_edges",
+      "note": "Total single-non-edge additions creating a forbidden copy across G_1, G_2, G_2^rev for 5 <= n <= 10",
+      "ratio": null,
+      "raw": "81",
+      "tex": "81",
+      "word": "eighty-one"
+    },
+    "t3_n12": {
+      "auxiliary": false,
+      "key": "t3_n12",
+      "note": "t_3(12) = 48",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "table_n_max": {
+      "auxiliary": false,
+      "key": "table_n_max",
+      "note": "input_param: Upper n tabulated in the exact Turan values table",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "total_ordered_c5": {
+      "auxiliary": false,
+      "key": "total_ordered_c5",
+      "note": "Total labeled ordered 5-cycles on [5]",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    }
+  }
+}
