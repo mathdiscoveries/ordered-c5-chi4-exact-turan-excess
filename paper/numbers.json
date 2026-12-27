@@ -227,7 +227,7 @@
     "sanity_def_tests_pairs": {
       "auxiliary": false,
       "key": "sanity_def_tests_pairs",
-      "note": "Positive/negative definition-test pairs (19 _yes and 19 _no covering all 19 Defs.lean definitions) in OrderedC5/Sanity.lean",
+      "note": "Positive/negative definition-test pairs (19 _yes and 19 _no) in OrderedC5/Sanity.lean, one pair for each of the 19 structure and def declarations of Defs.lean; its 20th definition, the instance instDecidableSplit, has no pair",
       "ratio": null,
       "raw": "19",
       "tex": "19",

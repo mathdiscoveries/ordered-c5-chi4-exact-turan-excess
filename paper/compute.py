@@ -353,7 +353,7 @@ def main():
         n_yes == 19 and n_no == 19 and n_wit == 7 and n_hlp == 8 and n_tot == 53,
     )
     em.emit('sanity_def_tests_total', n_yes + n_no, note='Dedicated positive/negative definition tests (19 _yes + 19 _no) in OrderedC5/Sanity.lean')
-    em.emit('sanity_def_tests_pairs', n_yes, note='Positive/negative definition-test pairs (19 _yes and 19 _no covering all 19 Defs.lean definitions) in OrderedC5/Sanity.lean')
+    em.emit('sanity_def_tests_pairs', n_yes, note='Positive/negative definition-test pairs (19 _yes and 19 _no) in OrderedC5/Sanity.lean, one pair for each of the 19 structure and def declarations of Defs.lean; its 20th definition, the instance instDecidableSplit, has no pair')
     em.emit('sanity_hyp_witnesses', n_wit, note='Conditional hypothesis-satisfiability witnesses (_nonvacuous) in OrderedC5/Sanity.lean matching OrderedC5/receipt.json')
     em.emit('sanity_helper_lemmas', n_hlp, note='Additional non-vacuity and calibration checks (4 unconditional _nonvacuous checks + 4 helper/calibration lemmas) in OrderedC5/Sanity.lean')
     em.emit('sanity_total_decls', n_tot, note='Total theorem declarations in OrderedC5/Sanity.lean (38 tests + 7 conditional witnesses + 8 additional checks)')
