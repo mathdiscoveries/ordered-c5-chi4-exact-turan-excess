@@ -18,7 +18,7 @@ They need Python 3 and no other package.
 
 `compute.py` looks for the Lean files in a folder `lean`. Before you start it, run `ln -s .. lean` in `paper/`.
 
-These files belong to the edition 2026-12-27-v4 of the paper.
+These files belong to the edition 2026-12-27-v5 of the paper.
 
 ## Checksums
 
