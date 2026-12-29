@@ -245,11 +245,11 @@
     "sanity_helper_lemmas": {
       "auxiliary": false,
       "key": "sanity_helper_lemmas",
-      "note": "Additional non-vacuity and calibration checks (4 unconditional _nonvacuous checks + 4 helper/calibration lemmas) in OrderedC5/Sanity.lean",
+      "note": "Additional non-vacuity and calibration checks (9 unconditional _nonvacuous checks + 4 helper/calibration lemmas) in OrderedC5/Sanity.lean",
       "ratio": null,
-      "raw": "8",
-      "tex": "8",
-      "word": "eight"
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
     },
     "sanity_hyp_witnesses": {
       "auxiliary": false,
@@ -263,11 +263,11 @@
     "sanity_total_decls": {
       "auxiliary": false,
       "key": "sanity_total_decls",
-      "note": "Total theorem declarations in OrderedC5/Sanity.lean (38 tests + 7 conditional witnesses + 8 additional checks)",
+      "note": "Total theorem declarations in OrderedC5/Sanity.lean (38 tests + 7 conditional witnesses + 13 additional checks)",
       "ratio": null,
-      "raw": "53",
-      "tex": "53",
-      "word": "fifty-three"
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
     },
     "saturation_n_max": {
       "auxiliary": false,

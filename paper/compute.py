@@ -66,6 +66,11 @@ def audit_sanity_declarations():
         'excess_formula_nonvacuous',
         'path_construction_nonvacuous',
         'star_construction_nonvacuous',
+        'critical_one_nonvacuous',
+        'critical_two_nonvacuous',
+        'critical_two_rev_nonvacuous',
+        'pattern_reversals_nonvacuous',
+        'reversed_star_construction_nonvacuous',
         'chromatic_one',
         'plainCycle_cycle',
         'plainCycle_not_pattern',
@@ -350,13 +355,13 @@ def main():
     n_yes, n_no, n_wit, n_hlp, n_tot = audit_sanity_declarations()
     em.check(
         'sanity_declaration_census',
-        n_yes == 19 and n_no == 19 and n_wit == 7 and n_hlp == 8 and n_tot == 53,
+        n_yes == 19 and n_no == 19 and n_wit == 7 and n_hlp == 13 and n_tot == 58,
     )
     em.emit('sanity_def_tests_total', n_yes + n_no, note='Dedicated positive/negative definition tests (19 _yes + 19 _no) in OrderedC5/Sanity.lean')
     em.emit('sanity_def_tests_pairs', n_yes, note='Positive/negative definition-test pairs (19 _yes and 19 _no) in OrderedC5/Sanity.lean, one pair for each of the 19 structure and def declarations of Defs.lean; its 20th definition, the instance instDecidableSplit, has no pair')
     em.emit('sanity_hyp_witnesses', n_wit, note='Conditional hypothesis-satisfiability witnesses (_nonvacuous) in OrderedC5/Sanity.lean matching OrderedC5/receipt.json')
-    em.emit('sanity_helper_lemmas', n_hlp, note='Additional non-vacuity and calibration checks (4 unconditional _nonvacuous checks + 4 helper/calibration lemmas) in OrderedC5/Sanity.lean')
-    em.emit('sanity_total_decls', n_tot, note='Total theorem declarations in OrderedC5/Sanity.lean (38 tests + 7 conditional witnesses + 8 additional checks)')
+    em.emit('sanity_helper_lemmas', n_hlp, note='Additional non-vacuity and calibration checks (9 unconditional _nonvacuous checks + 4 helper/calibration lemmas) in OrderedC5/Sanity.lean')
+    em.emit('sanity_total_decls', n_tot, note='Total theorem declarations in OrderedC5/Sanity.lean (38 tests + 7 conditional witnesses + 13 additional checks)')
 
     # 6. Selected exact values for prose / abstract
     em.emit('f_n5', f_bound(5), note='ex_<(5, H) = 9')
