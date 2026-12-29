@@ -78,3 +78,6 @@
 'OrderedC5.edgeCount_reverse' depends on axioms: [propext, Quot.sound]
 'OrderedC5.turan_reverse' depends on axioms: [propext, Quot.sound]
 'OrderedC5.reverse_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedC5.reverse_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedC5.pattern_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedC5.reversed_star_construction' depends on axioms: [propext, Classical.choice, Quot.sound]

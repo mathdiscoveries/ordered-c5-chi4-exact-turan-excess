@@ -113,8 +113,9 @@ theorem colorable_four (H : OrderedGraph 5) : IntervalColorable H 4 ↔
       · exact ⟨0, 1, 1, 2, 3, by decide, by simp [h₂]⟩
     · exact ⟨0, 0, 1, 2, 3, by decide, by simp [h₁]⟩
 
-/-- The five increasing pairs of consecutive-interval partitions into three
-parts, as a Boolean test on the ten possible edges. -/
+/-- The six ways to choose two cuts among the four gaps to form three nonempty
+consecutive intervals. Each test checks only pairs within the same interval.
+Together the six tests inspect seven distinct pairs. -/
 def three (H : OrderedGraph 5) : Bool :=
   (!H.adj 0 1 && !H.adj 0 2 && !H.adj 1 2) ||
   (!H.adj 1 2 && !H.adj 1 3 && !H.adj 2 3) ||
@@ -262,6 +263,7 @@ theorem chromatic_three_of (H : OrderedGraph 5) (h : three H = true)
     (h₂ : ¬ IntervalColorable H 2) : IsIntervalChromaticNumber H 3 :=
   (chromatic_succ_iff H 2).mpr ⟨(colorable_three H).mpr h, h₂⟩
 
+/-- Deleting edge 12 from `H₁` in the paper’s labels gives interval chromatic number 3. -/
 theorem critical_one : IsIntervalChromaticNumber (H₁.deleteEdge 0 1) 3 := by
   apply chromatic_three_of _ (by decide)
   rintro ⟨c, hc, hp⟩
@@ -269,6 +271,7 @@ theorem critical_one : IsIntervalChromaticNumber (H₁.deleteEdge 0 1) 3 := by
   have := hc 0 2 (by decide); have := hc 2 4 (by decide)
   omega
 
+/-- Deleting edge 34 from `H₂` in the paper’s labels gives interval chromatic number 3. -/
 theorem critical_two : IsIntervalChromaticNumber (H₂.deleteEdge 2 3) 3 := by
   apply chromatic_three_of _ (by decide)
   rintro ⟨c, hc, hp⟩
@@ -276,6 +279,7 @@ theorem critical_two : IsIntervalChromaticNumber (H₂.deleteEdge 2 3) 3 := by
   have := hc 0 1 (by decide); have := hc 1 4 (by decide)
   omega
 
+/-- Deleting edge 23 from `H₂rev` in the paper’s labels gives interval chromatic number 3. -/
 theorem critical_two_rev :
     IsIntervalChromaticNumber (H₂rev.deleteEdge 1 2) 3 := by
   apply chromatic_three_of _ (by decide)

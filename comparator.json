@@ -12,12 +12,18 @@
     "OrderedC5.deletion_triangle_one",
     "OrderedC5.deletion_triangle_two",
     "OrderedC5.upper_bound",
-    "OrderedC5.turan_reverse"
+    "OrderedC5.turan_reverse",
+    "OrderedC5.critical_one",
+    "OrderedC5.critical_two",
+    "OrderedC5.critical_two_rev",
+    "OrderedC5.pattern_reversals",
+    "OrderedC5.reversed_star_construction"
   ],
   "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ]
+  ],
+  "enable_nanoda": false
 }

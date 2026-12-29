@@ -1,190 +1,262 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "target": "OrderedC5",
-  "source_doc": "report.md",
-  "sources_sha256": "5213ece9dbf64295ce59d0b89e4de804a925ef1acb8cab4af490584ab2684f62",
+  "sources_sha256": "9e11db74a9cbef1a89e0d1d4d97c43118460bfa211373e23c90a1d83db4fe5a4",
   "verdict": "PASS",
   "blocking_reds": 0,
-  "scope": "I compared the eleven English claims with the packet statements and twenty declarations, the frozen first reading and the back-translation. I checked the hypotheses against Sanity and examined the flagged arithmetic. I did not check proofs.",
+  "scope": {
+    "axiom_reports": 83,
+    "compared_theorems": 16,
+    "supporting": 67,
+    "note": "OrderedC5/Verify.lean runs #print axioms on 83 declarations: the 16 library theorems that prove the statements compared in Challenge.lean and 67 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
-      "claim_id": "P0",
-      "informal_statement": "The ordered graphs H1, H2 and H2rev are 5-cycles and are pairwise distinct.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "is_main": false,
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "The three patterns are 5-cycles and are pairwise distinct.",
       "lean_theorem": "OrderedC5.patterns_are_five_cycles",
       "lean_statement_sha256": "f3b2859bb41e2072f2e801c7247b6958d50ed72a08e7286d342c6a57919b9b32",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "T1",
-      "informal_statement": "An ordered 5-cycle has interval chromatic number 4 if and only if it is H1, H2 or H2rev.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Asserts IsFiveCycle for H₁, H₂, and H₂rev together with all three pairwise inequalities H₁ ≠ H₂, H₁ ≠ H₂rev, and H₂ ≠ H₂rev. Under the 0-based shift Fin 5 = {0,1,2,3,4} corresponding to [5] = {1,2,3,4,5}, the edge lists of H₁, H₂, and H₂rev match the target table exactly, and IsFiveCycle captures exact cyclic-traversal 5-cycles on Fin 5."
+    },
+    {
+      "id": "C2",
       "is_main": true,
+      "informal_statement": "An ordered 5-cycle has interval chromatic number 4 exactly when it is one of the three patterns.",
       "lean_theorem": "OrderedC5.interval_chromatic_four_iff",
       "lean_statement_sha256": "0353ba4bfb4a26a179fb8348b2993b0d95b5212f38f8fb5054d475ee7ffbd507",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous"
-    },
-    {
-      "claim_id": "T2",
-      "informal_statement": "Every ordered 5-cycle of interval chromatic number 4 has an edge whose removal gives an ordered graph of interval chromatic number 3.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous",
+      "justification": "Exact biconditional over all H : OrderedGraph 5 satisfying IsFiveCycle H, equating IsIntervalChromaticNumber H 4 (weakly increasing proper 4-coloring exists and no weakly increasing proper s-coloring exists for s < 4) with H = H₁ ∨ H = H₂ ∨ H = H₂rev. Non-vacuity is witnessed by OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous (and both sides of the equivalence are inhabited in OrderedC5Sanity.interval_chromatic_four_iff_both_sides)."
+    },
+    {
+      "id": "C3",
       "is_main": true,
+      "informal_statement": "Every ordered 5-cycle of interval chromatic number 4 has an edge whose removal lowers the interval chromatic number to 3.",
       "lean_theorem": "OrderedC5.interval_color_critical",
       "lean_statement_sha256": "ce5821bf45ec28073008c05757e255563909ea9107704919ff2d466579cadba7",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OrderedC5Sanity.interval_color_critical_nonvacuous"
-    },
-    {
-      "claim_id": "T3",
-      "informal_statement": "For every n >= 1 and every ordered 5-cycle H of interval chromatic number 4, ex_<(n, H) is the integer part of (n^2 + n - 1)/3.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.interval_color_critical_nonvacuous",
+      "justification": "For every H : OrderedGraph 5 with IsFiveCycle H and IsIntervalChromaticNumber H 4, proves the existence of vertices a, b : Fin 5 with H.adj a b = true (hence an undirected edge in E(H)) such that IsIntervalChromaticNumber (H.deleteEdge a b) 3. Non-vacuity is witnessed by OrderedC5Sanity.interval_color_critical_nonvacuous."
+    },
+    {
+      "id": "C4",
       "is_main": true,
+      "informal_statement": "Every ordered 5-cycle of interval chromatic number 4 has exact ordered Turán number `⌊max(0, n² + n - 1)/3⌋` (0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`) for every `n : Nat`.",
       "lean_theorem": "OrderedC5.ordered_turan_number",
       "lean_statement_sha256": "da25b34573760b4f41327b9608b903aa3d9ebc1bc03619ca441f4d1faf0e852d",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OrderedC5Sanity.ordered_turan_number_nonvacuous"
-    },
-    {
-      "claim_id": "T4",
-      "informal_statement": "For every n >= 1 the integer part of (n^2 + n - 1)/3 equals the integer part of n^2/3 plus the integer part of (n - 1)/3.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.ordered_turan_number_nonvacuous",
+      "justification": "Quantifies over all n : Nat and all H : OrderedGraph 5 with IsFiveCycle H and IsIntervalChromaticNumber H 4, establishing IsOrderedTuranNumber n H ((n ^ 2 + n - 1) / 3). IsOrderedTuranNumber asserts both existence of an attaining H-free graph and the universal upper bound on edgeCount. On Nat, (n ^ 2 + n - 1) / 3 evaluates to 0 at n = 0 (by truncating subtraction) and to exact floor ⌊(n^2 + n - 1)/3⌋ for all n ≥ 1. Non-vacuity is witnessed at n = 7 with H₂rev by OrderedC5Sanity.ordered_turan_number_nonvacuous."
+    },
+    {
+      "id": "C5",
+      "is_main": true,
+      "informal_statement": "For every `n : Nat`, `⌊max(0, n² + n - 1)/3⌋ = ⌊n²/3⌋ + ⌊max(0, n - 1)/3⌋` (0 at `n = 0`, excess `⌊(n - 1)/3⌋` over `⌊n²/3⌋` for `n ≥ 1`).",
       "lean_theorem": "OrderedC5.excess_formula",
       "lean_statement_sha256": "d193bfadbc05370d5a8b20a0b3cdf1652d4826093c1237c26c3ef384af5ded64",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "L1",
-      "informal_statement": "Fix nonnegative integers n, a, b >= 0, and partition [n] = {1, ..., n} into three contiguous (possibly empty) intervals I_1 := {v in [n] : v <= a}, I_2 := {v in [n] : a < v <= a + b} and I_3 := {v in [n] : v > a + b}. Let K(I_1, I_2, I_3) be the complete 3-partite ordered graph on [n] containing every pair {u, v} with u and v in distinct intervals. Define G_1(n; a, b) by adding to K(I_1, I_2, I_3) the consecutive path edges inside I_2, namely {{i, i + 1} : i, i + 1 in I_2}. Set G_1(n) := G_1(n; floor(n/3), floor((n + 2)/3)) and f(n) := floor(max(0, n^2 + n - 1)/3). For every integer n >= 0 and all a, b >= 0, the ordered graph G_1(n; a, b) is H1-free, where H1 is the ordered graph on [5] with edges 12, 13, 24, 35, 45. Moreover, with balanced sizes a = floor(n/3) and b = floor((n + 2)/3), e(G_1(n)) = f(n), where e(G) is the number of edges of G.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Proves ∀ n : Nat, (n ^ 2 + n - 1) / 3 = n ^ 2 / 3 + (n - 1) / 3. On Nat, truncating subtraction x - 1 equals max(0, x - 1) and division by 3 is exact floor division, so at n = 0 both sides equal 0 = 0 + 0, and for all n ≥ 1 no truncation occurs and the identity matches ⌊(n^2 + n - 1)/3⌋ = ⌊n^2/3⌋ + ⌊(n - 1)/3⌋."
+    },
+    {
+      "id": "C6",
       "is_main": false,
+      "informal_statement": "The complete 3-partite ordered graph on three consecutive intervals plus the path of consecutive pairs of the middle interval contains no `H₁`, for any interval sizes, and for the balanced split `(⌊n/3⌋, ⌈n/3⌉, ⌊(n + 1)/3⌋)` (middle interval of size `⌈n/3⌉ = ⌊(n + 2)/3⌋`) it has `⌊max(0, n² + n - 1)/3⌋` edges (0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`).",
       "lean_theorem": "OrderedC5.path_construction",
       "lean_statement_sha256": "609edab6cf6722575e76d758e56c9fb976adebe15ff234281d51ef48393e5b4e",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "L2",
-      "informal_statement": "Fix nonnegative integers n, a, b >= 0, and partition [n] = {1, ..., n} into three contiguous (possibly empty) intervals I_1 := {v in [n] : v <= a}, I_2 := {v in [n] : a < v <= a + b} and I_3 := {v in [n] : v > a + b}. Let K(I_1, I_2, I_3) be the complete 3-partite ordered graph on [n] containing every pair {u, v} with u and v in distinct intervals. Define G_2(n; a, b) by adding to K(I_1, I_2, I_3) the left-centered star edge set {{a + 1, j} : j in I_2, j > a + 1} inside I_2 (empty when |I_2| <= 1, and rooted at m_2 := a + 1 whenever I_2 is nonempty). Set G_2(n) := G_2(n; floor(n/3), floor((n + 2)/3)) and f(n) := floor(max(0, n^2 + n - 1)/3). Whenever n >= 0 and a, b >= 0, the star-augmented graph G_2(n; a, b) avoids H2, the ordered graph on [5] with edges 12, 13, 25, 34, 45. Choosing the balanced split a = floor(n/3) and b = floor((n + 2)/3) yields e(G_2(n)) = f(n), where e(G) is the number of edges of G.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Quantifies over all n : Nat and unrestricted a, b : Nat (no a + b ≤ n restriction), proving ¬ Contains H₁ (pathGraph n a b) and (pathGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3. Under the 0-based vertex shift, pathGraph n a b matches G₁(n; a, b) exactly (including degenerate/empty intervals and n = 0)."
+    },
+    {
+      "id": "C7",
       "is_main": false,
+      "informal_statement": "The complete 3-partite ordered graph on three consecutive intervals plus the star at the first vertex of the middle interval contains no `H₂`, for any interval sizes, and for the balanced split `(⌊n/3⌋, ⌈n/3⌉, ⌊(n + 1)/3⌋)` (middle interval of size `⌈n/3⌉ = ⌊(n + 2)/3⌋`) it has `⌊max(0, n² + n - 1)/3⌋` edges (0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`).",
       "lean_theorem": "OrderedC5.star_construction",
       "lean_statement_sha256": "d9a0d56fe0de1f4059a5ed0a4d9392a4930bd2922a5a4cc42c262858c3ef9c11",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "L3",
-      "informal_statement": "Let G be an H1-free ordered graph on [n] containing at least one 4-clique, where H1 is the ordered graph on [5] with edges 12, 13, 24, 35, 45. Then there exists a 4-clique Q = {x_1 < x_2 < x_3 < x_4} in G such that no vertex v in [n] \\ {x_3} is adjacent to all three vertices of T := {x_1, x_2, x_4}.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Quantifies over all n : Nat and unrestricted a, b : Nat, proving ¬ Contains H₂ (starGraph n a b) and (starGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3. Under the 0-based vertex shift, starGraph n a b places the middle-interval star center at vertex a (corresponding to a + 1 in 1-based labels) connected to all j with a < j < min(n, a + b), matching G₂(n; a, b) exactly."
+    },
+    {
+      "id": "C8",
       "is_main": false,
+      "informal_statement": "If an ordered graph contains a `K₄` and no `H₁`, then some `K₄` on `a < b < c < d` is such that no vertex except `c` is adjacent to all of `a`, `b` and `d`.",
       "lean_theorem": "OrderedC5.deletion_triangle_one",
       "lean_statement_sha256": "2356b3e81cc8cce756befb7b6d9fe3b73f9c368754132e0b1c99790db7f07c88",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_one_nonvacuous"
-    },
-    {
-      "claim_id": "L4",
-      "informal_statement": "If an ordered graph G on [n] avoids H2, the ordered graph on [5] with edges 12, 13, 25, 34, 45, and spans a 4-clique, then G contains a 4-clique Q = {x_1 < x_2 < x_3 < x_4} whose triangle T := {x_1, x_3, x_4} has no common neighbor outside {x_2}.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_one_nonvacuous",
+      "justification": "For every n : Nat and G : OrderedGraph n with ¬ Contains H₁ G and a 4-clique (equivalently ordered a < b < c < d via IsK4), yields a 4-clique a < b < c < d in G such that no w ≠ c is adjacent to all of a, b, and d. Non-vacuity is witnessed at n = 7 by OrderedC5Sanity.deletion_triangle_one_nonvacuous."
+    },
+    {
+      "id": "C9",
       "is_main": false,
+      "informal_statement": "If an ordered graph contains a `K₄` and no `H₂`, then some `K₄` on `a < b < c < d` is such that no vertex except `b` is adjacent to all of `a`, `c` and `d`.",
       "lean_theorem": "OrderedC5.deletion_triangle_two",
       "lean_statement_sha256": "0edbd54d1f2f39f41a521341281e5d20aa0991311da68f9fcabc85076304269b",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_two_nonvacuous"
-    },
-    {
-      "claim_id": "L5",
-      "informal_statement": "Let f(n) := floor(max(0, n^2 + n - 1)/3), and let H1 and H2 be the ordered graphs on [5] with edges 12, 13, 24, 35, 45 and 12, 13, 25, 34, 45. For every integer n >= 0, every ordered graph G on [n] that is H1-free or H2-free satisfies e(G) <= f(n), where e(G) is the number of edges of G.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_two_nonvacuous",
+      "justification": "For every n : Nat and G : OrderedGraph n with ¬ Contains H₂ G and a 4-clique (IsK4), yields a 4-clique a < b < c < d in G such that no w ≠ b is adjacent to all of a, c, and d. Non-vacuity is witnessed at n = 7 by OrderedC5Sanity.deletion_triangle_two_nonvacuous."
+    },
+    {
+      "id": "C10",
       "is_main": false,
+      "informal_statement": "An ordered graph on `n` vertices that avoids `H₁`, or avoids `H₂`, has at most `⌊max(0, n² + n - 1)/3⌋` edges (0 at `n = 0`, `⌊(n² + n - 1)/3⌋` for `n ≥ 1`).",
       "lean_theorem": "OrderedC5.upper_bound",
       "lean_statement_sha256": "a70597ce54ca65275a37ac8fba90a5da67d9af7f7828d590be234b5150c4f2ed",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OrderedC5Sanity.upper_bound_nonvacuous"
-    },
-    {
-      "claim_id": "L6",
-      "informal_statement": "For all integers k, n, m >= 0 and every ordered graph H on [k], if H admits an H-free ordered graph on [n] with maximum edge count ex_<(n, H) = m, then ex_<(n, H^rev) = m, where the order-reversal H^rev is the ordered graph on [k] with edge set {{k + 1 - i, k + 1 - j} : {i, j} an edge of H}.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OrderedC5Sanity.upper_bound_nonvacuous",
+      "justification": "For every n : Nat and G : OrderedGraph n satisfying ¬ Contains H₁ G ∨ ¬ Contains H₂ G (with or without a 4-clique), proves G.edgeCount ≤ (n ^ 2 + n - 1) / 3, which equals f(n) for all n ≥ 0 including n = 0. Non-vacuity is witnessed at n = 7 by OrderedC5Sanity.upper_bound_nonvacuous."
+    },
+    {
+      "id": "C11",
       "is_main": false,
+      "informal_statement": "Reversing the order of the pattern does not change the ordered Turán number.",
       "lean_theorem": "OrderedC5.turan_reverse",
       "lean_statement_sha256": "383bf3c40c30ca8a57710254671e0d6230eae73a64c715c7abb1d065bc586c40",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "OrderedC5Sanity.turan_reverse_nonvacuous"
+      "nonvacuous_witness": "OrderedC5Sanity.turan_reverse_nonvacuous",
+      "justification": "For arbitrary n, k, m : Nat and H : OrderedGraph k, proves IsOrderedTuranNumber n H m → IsOrderedTuranNumber n H.reverse m. IsOrderedTuranNumber encodes both existence of an attaining avoiding graph and the universal edge upper bound, and H.reverse corresponds under 0-based indexing (Fin.rev i = k - 1 - i) to the label reversal i ↦ k + 1 - i. Non-vacuity is witnessed at n = 7, k = 5, m = 18 with H₂ by OrderedC5Sanity.turan_reverse_nonvacuous."
+    },
+    {
+      "id": "C12",
+      "is_main": false,
+      "informal_statement": "Deleting edge 12 from `H₁` in the paper’s labels gives interval chromatic number 3.",
+      "lean_theorem": "OrderedC5.critical_one",
+      "lean_statement_sha256": "52bcb715daaa76a42286be0eaf77c8c5840b36172cb968962e5dac7d12c77680",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Under the preceding table statement in the informal claim ledger that deleting the indicated edge reduces the interval chromatic number to exactly 3, OrderedC5.critical_one proves IsIntervalChromaticNumber (H₁.deleteEdge 0 1) 3, where H₁ has edges [(0,1),(0,2),(1,3),(2,4),(3,4)] (1-based {12,13,24,35,45}) and (0,1) is edge 12 (present in H₁ definitionally, also verified in interval_color_critical and OrderedC5Sanity.critical_one_nonvacuous)."
+    },
+    {
+      "id": "C13",
+      "is_main": false,
+      "informal_statement": "Deleting edge 34 from `H₂` in the paper’s labels gives interval chromatic number 3.",
+      "lean_theorem": "OrderedC5.critical_two",
+      "lean_statement_sha256": "8d36bf2d03a848c7988ae100bf98be044b10c5535e7d6e06b886a53cbbbb5320",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Under the preceding table statement in the informal claim ledger that deleting the indicated edge reduces the interval chromatic number to exactly 3, OrderedC5.critical_two proves IsIntervalChromaticNumber (H₂.deleteEdge 2 3) 3, where H₂ has edges [(0,1),(0,2),(1,4),(2,3),(3,4)] (1-based {12,13,25,34,45}) and (2,3) is edge 34 (present in H₂ definitionally, also verified in interval_color_critical and OrderedC5Sanity.critical_two_nonvacuous)."
+    },
+    {
+      "id": "C14",
+      "is_main": false,
+      "informal_statement": "Deleting edge 23 from `H₂rev` in the paper’s labels gives interval chromatic number 3.",
+      "lean_theorem": "OrderedC5.critical_two_rev",
+      "lean_statement_sha256": "c4d0f7588f3aac6303b5aa2c13d243c660c6b689208d2232e501631e60b77090",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Under the preceding table statement in the informal claim ledger that deleting the indicated edge reduces the interval chromatic number to exactly 3, OrderedC5.critical_two_rev proves IsIntervalChromaticNumber (H₂rev.deleteEdge 1 2) 3, where H₂rev has edges [(0,1),(0,3),(1,2),(2,4),(3,4)] (1-based {12,14,23,35,45}) and (1,2) is edge 23 (present in H₂rev definitionally, also verified in interval_color_critical and OrderedC5Sanity.critical_two_rev_nonvacuous)."
+    },
+    {
+      "id": "C15",
+      "is_main": false,
+      "informal_statement": "Reversal fixes `H₁` and exchanges `H₂` and `H₂rev`.",
+      "lean_theorem": "OrderedC5.pattern_reversals",
+      "lean_statement_sha256": "c08967c35139859508cf42fdd78c3fd595d9d95b8ff221c2f7aee6aad0d3e02c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Proves all three equalities H₁.reverse = H₁ ∧ H₂.reverse = H₂rev ∧ H₂rev.reverse = H₂ directly on OrderedGraph 5."
+    },
+    {
+      "id": "C16",
+      "is_main": false,
+      "informal_statement": "For every natural `n`, the reversed balanced star construction avoids `H₂rev` and has `⌊max(0, n² + n - 1)/3⌋` edges.",
+      "lean_theorem": "OrderedC5.reversed_star_construction",
+      "lean_statement_sha256": "84ca852061d7752b04ac0754bfa90d20104e81516e9e160868a80c72a6ec26e3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For every n : Nat, proves that the order-reversal (starGraph n (n / 3) ((n + 2) / 3)).reverse of the balanced star graph G₂(n) avoids H₂rev and has edgeCount equal to (n ^ 2 + n - 1) / 3 = f(n)."
     }
   ],
-  "external_hypotheses": [],
-  "open_problems": [],
   "footgun_signoffs": [
     {
       "declaration": "OrderedC5.excess_formula",
       "kind": "division_operator",
-      "justification": "Each division floors its own nonnegative numerator by 3. The two right-hand remainders sum to at most 2, so the two floors add to the left floor."
+      "justification": "All divisions in `(n ^ 2 + n - 1) / 3 = n ^ 2 / 3 + (n - 1) / 3` divide a natural number by the nonzero constant 3, which is exact floor division `⌊· / 3⌋` matching the source identity for every `n : Nat`."
     },
     {
       "declaration": "OrderedC5.excess_formula",
       "kind": "nat_truncating_sub",
-      "justification": "Both n²+n−1 and n−1 are nonnegative for n≥1. At zero Lean clips both to zero, giving the documented extra equality 0 = 0 + 0."
+      "justification": "Truncating `Nat` subtraction `x - 1 = max(0, x - 1)` is exact across all `n : Nat`: at `n = 0` both `0^2 + 0 - 1` and `0 - 1` truncate to `0`, yielding `0 = 0 + 0`; for all `n ≥ 1`, `n^2 + n ≥ 2 > 1` and `n ≥ 1`, so no truncation occurs."
     },
     {
       "declaration": "OrderedC5.ordered_turan_number",
       "kind": "division_operator",
-      "justification": "The maximum uses one quotient of the entire numerator by 3. For n≥1 this is the integer part in T3, for example 29 divided by 3 gives 9 at n=5."
+      "justification": "Division by the nonzero constant `3` on `Nat` in `(n ^ 2 + n - 1) / 3` is exact floor division `⌊· / 3⌋`, matching `f(n)` for every `n : Nat`."
     },
     {
       "declaration": "OrderedC5.ordered_turan_number",
       "kind": "nat_truncating_sub",
-      "justification": "For n≥1, n²+n≥2. Only the extra case n=0 clips the numerator to zero, the attained maximum on the empty host."
+      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` gives `0` at `n = 0` (matching `f(0) = 0`) and never truncates for `n ≥ 1` since `n ^ 2 + n ≥ 2 > 1`."
     },
     {
       "declaration": "OrderedC5.path_construction",
       "kind": "division_operator",
-      "justification": "For n=3q+r with r=0,1,2 the path split has a=q and b=q,q+1,q+1 respectively. The third quotient floors the full clipped numerator by 3 as in f(n)."
+      "justification": "Divisions by the nonzero constant `3` on `Nat` in `n / 3`, `(n + 2) / 3`, and `(n ^ 2 + n - 1) / 3` compute exact floor values `⌊n / 3⌋`, `⌊(n + 2) / 3⌋`, and `f(n)` for all `n : Nat`."
     },
     {
       "declaration": "OrderedC5.path_construction",
       "kind": "nat_truncating_sub",
-      "justification": "Subtracting 1 in Nat gives max(0,n²+n−1). At n=0 the middle path and cross pairs are empty, so the resulting count 0 agrees with L1."
+      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` produces `0` at `n = 0` (matching the 0 edges of `pathGraph 0 0 0` and `f(0) = 0`) and never truncates for `n ≥ 1`."
+    },
+    {
+      "declaration": "OrderedC5.reversed_star_construction",
+      "kind": "division_operator",
+      "justification": "Divisions by the nonzero constant `3` on `Nat` in `n / 3`, `(n + 2) / 3`, and `(n ^ 2 + n - 1) / 3` compute exact floor values `⌊n / 3⌋`, `⌊(n + 2) / 3⌋`, and `f(n)` for all `n : Nat`."
+    },
+    {
+      "declaration": "OrderedC5.reversed_star_construction",
+      "kind": "nat_truncating_sub",
+      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` produces `0` at `n = 0` (matching the 0 edges of `(starGraph 0 0 0).reverse` and `f(0) = 0`) and never truncates for `n ≥ 1`."
     },
     {
       "declaration": "OrderedC5.star_construction",
       "kind": "division_operator",
-      "justification": "In the star construction n/3 rounds down and (n+2)/3 gives the ceiling of n/3. The edge quotient rounds down after the full numerator is formed. For n=7 these give 2,3 and 18."
+      "justification": "Divisions by the nonzero constant `3` on `Nat` in `n / 3`, `(n + 2) / 3`, and `(n ^ 2 + n - 1) / 3` compute exact floor values `⌊n / 3⌋`, `⌊(n + 2) / 3⌋`, and `f(n)` for all `n : Nat`."
     },
     {
       "declaration": "OrderedC5.star_construction",
       "kind": "nat_truncating_sub",
-      "justification": "The star count uses max(0,n²+n−1) before division. Only n=0 clips, where there is no center or edge and f(0)=0."
+      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` produces `0` at `n = 0` (matching the 0 edges of `starGraph 0 0 0` and `f(0) = 0`) and never truncates for `n ≥ 1`."
     },
     {
       "declaration": "OrderedC5.upper_bound",
       "kind": "division_operator",
-      "justification": "Division by positive 3 floors the nonnegative numerator. Since the left side counts edges in whole units, the bound uses exactly the specified integer cap, e.g. 9 at n=5."
+      "justification": "Division by the nonzero constant `3` on `Nat` in `(n ^ 2 + n - 1) / 3` computes exact floor division `⌊· / 3⌋`, matching `f(n)` for every `n : Nat`."
     },
     {
       "declaration": "OrderedC5.upper_bound",
       "kind": "nat_truncating_sub",
-      "justification": "At n=0 the host avoids both patterns and has zero edges. Nat subtraction yields the specified max with zero and hence 0 ≤ 0. For positive n it agrees with ordinary subtraction."
+      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` yields `0` at `n = 0` (matching `G.edgeCount ≤ 0` on the empty graph) and never truncates for `n ≥ 1`."
     }
   ],
-  "shipped_source_files": 10,
-  "omitted_internal_source_files": 1,
-  "source_doc_sha256": "ff5cda50ce7ff6ea9033ac0fa987114de26aa060ea315df405efc7d568d9fda4"
+  "external_hypotheses": [],
+  "open_problems": []
 }

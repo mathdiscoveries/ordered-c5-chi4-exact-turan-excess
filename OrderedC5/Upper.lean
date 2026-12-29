@@ -132,8 +132,8 @@ structure Clique (A : Fin n → Fin n → Bool) (V : List (Fin n))
   ebd : A b d = true
   ecd : A c d = true
 
-/-- `(p, q, r)` is a triangle of the clique `abcd`, the fourth vertex is `s`,
-and no further vertex of `V` is adjacent to all of `p, q, r`. -/
+/-- Four distinct vertices `p, q, r, s` of `V` such that every common neighbor
+of `p, q, r` in `V` equals `s`. The callers obtain these vertices from a clique. -/
 def GoodTriangle (A : Fin n → Fin n → Bool) (V : List (Fin n)) : Prop :=
   ∃ p q r s : Fin n, p ∈ V ∧ q ∈ V ∧ r ∈ V ∧ s ∈ V ∧
     p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s ∧
@@ -190,8 +190,9 @@ theorem clique_of_four {A : Fin n → Fin n → Bool} {V : List (Fin n)}
     | (refine ⟨w, z, x, y, ?_⟩; constructor <;> assumption)
     | (refine ⟨w, z, y, x, ?_⟩; constructor <;> assumption)
 
-/-- The common induction. If every vertex list that spans an ordered copy of
-`K₄` has a good triangle, then the edge count is at most `f`. -/
+/-- For a symmetric loopless relation, if every vertex list spanning a
+four-clique has a good triangle, then every list `V` without repetitions
+satisfies `E A V ≤ f V.length`. -/
 theorem deletion_bound (A : Fin n → Fin n → Bool)
     (hs : ∀ i j, A i j = A j i) (hi : ∀ i, A i i = false)
     (hgood : ∀ V : List (Fin n), (∃ a b c d, Clique A V a b c d) →

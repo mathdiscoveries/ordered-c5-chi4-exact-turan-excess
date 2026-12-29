@@ -29,9 +29,9 @@ def FreeTwo (A : Fin n → Fin n → Bool) : Prop :=
     ¬ (A p q = true ∧ A p r = true ∧ A q t = true ∧ A r s = true ∧
       A s t = true)
 
-/-- For `H₁`: take a clique with least second vertex, then greatest last
-vertex. No further vertex is adjacent to its first, second and fourth
-vertices. -/
+/-- In an `H₁`-free graph, search for a four-clique in `V` whose first, second and fourth
+vertices have only the third as a common neighbour in `V`. Each recursive step
+decreases the second vertex or keeps it fixed and increases the last. -/
 theorem extreme_one (A : Fin n → Fin n → Bool) (hs : ∀ i j, A i j = A j i)
     (hi : ∀ i, A i i = false) (hA : FreeOne A) (V : List (Fin n)) :
     ∀ (m : Nat) (a b c d : Fin n), b.val * (n + 1) + (n - d.val) = m →
@@ -88,8 +88,9 @@ theorem good_one (A : Fin n → Fin n → Bool) (hs : ∀ i j, A i j = A j i)
   exact ⟨a, b, d, c, K.ma, K.mb, K.md, K.mc, by omega, by omega, by omega,
     by omega, by omega, by omega, hw⟩
 
-/-- For `H₂`: take a clique of greatest span. No further vertex is adjacent
-to its first, third and fourth vertices. -/
+/-- In an `H₂`-free graph, search for a four-clique in `V` whose first, third and fourth
+vertices have only the second as a common neighbour in `V`. Each recursive step
+increases the span of the clique. -/
 theorem extreme_two (A : Fin n → Fin n → Bool) (hs : ∀ i j, A i j = A j i)
     (hi : ∀ i, A i i = false) (hA : FreeTwo A) (V : List (Fin n)) :
     ∀ (m : Nat) (a b c d : Fin n), a.val + (n - d.val) = m →

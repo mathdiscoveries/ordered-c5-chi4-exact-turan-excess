@@ -61,7 +61,8 @@ def IsFiveCycle (H : OrderedGraph 5) : Prop :=
   ∃ σ : Fin 5 → Fin 5, (∀ i j, σ i = σ j → i = j) ∧
     ∀ i j, H.adj (σ i) (σ j) = true ↔ (j = i + 1 ∨ i = j + 1)
 
-/-- The ordered graph on `Fin n` whose edges are the listed pairs. -/
+/-- Two distinct vertices of `Fin n` are adjacent exactly when the list
+contains their pair in either order. -/
 def ofEdges (n : Nat) (L : List (Fin n × Fin n)) : OrderedGraph n where
   adj i j := decide (i ≠ j ∧ ((i, j) ∈ L ∨ (j, i) ∈ L))
   symm _ _ := decide_eq_decide.mpr
@@ -242,6 +243,33 @@ theorem upper_bound {n : Nat} (G : OrderedGraph n)
 theorem turan_reverse {n k m : Nat} {H : OrderedGraph k}
     (h : IsOrderedTuranNumber n H m) :
     IsOrderedTuranNumber n H.reverse m := by
+  sorry
+
+/-- Deleting edge 12 from `H₁` in the paper’s labels gives interval chromatic number 3. -/
+theorem critical_one :
+    IsIntervalChromaticNumber (H₁.deleteEdge 0 1) 3 := by
+  sorry
+
+/-- Deleting edge 34 from `H₂` in the paper’s labels gives interval chromatic number 3. -/
+theorem critical_two :
+    IsIntervalChromaticNumber (H₂.deleteEdge 2 3) 3 := by
+  sorry
+
+/-- Deleting edge 23 from `H₂rev` in the paper’s labels gives interval chromatic number 3. -/
+theorem critical_two_rev :
+    IsIntervalChromaticNumber (H₂rev.deleteEdge 1 2) 3 := by
+  sorry
+
+/-- Reversal fixes `H₁` and exchanges `H₂` and `H₂rev`. -/
+theorem pattern_reversals :
+    H₁.reverse = H₁ ∧ H₂.reverse = H₂rev ∧ H₂rev.reverse = H₂ := by
+  sorry
+
+/-- For every natural `n`, the reversed balanced star construction avoids `H₂rev`
+and has `⌊max(0, n² + n - 1)/3⌋` edges. -/
+theorem reversed_star_construction (n : Nat) :
+    ¬ Contains H₂rev (starGraph n (n / 3) ((n + 2) / 3)).reverse ∧
+      (starGraph n (n / 3) ((n + 2) / 3)).reverse.edgeCount = (n ^ 2 + n - 1) / 3 := by
   sorry
 
 end OrderedC5

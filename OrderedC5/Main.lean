@@ -129,6 +129,10 @@ theorem turan_reverse {k m : Nat} {H : OrderedGraph k}
     rw [reverse_reverse] at this
     exact hG' this
 
+/-- The count of two classes of patterns up to reversal rests on this identity,
+`reverse_two` and `patterns_are_five_cycles`. -/
+theorem reverse_one : H₁.reverse = H₁ := graph_ext (by decide)
+
 theorem reverse_two : H₂.reverse = H₂rev := graph_ext (by decide)
 
 /-- The three patterns are 5-cycles and are pairwise distinct. -/

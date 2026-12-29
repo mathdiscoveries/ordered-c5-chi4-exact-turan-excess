@@ -8,12 +8,8 @@ module
 public import OrderedC5
 
 /-!
-Axiom footprint of the 80 explicitly listed public library theorems imported
-from `OrderedC5`, including all 11 compared theorems (10 listed first and
-`turan_reverse` at query 79) plus 69 supporting library theorems;
-`OrderedC5/Sanity.lean`, compiler-generated auxiliary theorems, and
-`Solution.lean` are not separately queried here (`Solution.lean` re-exports
-`OrderedC5` verbatim).
+Print the axioms of each declaration explicitly listed below, including
+all compared theorems in the proved library.
 -/
 
 #print axioms OrderedC5.patterns_are_five_cycles
@@ -96,3 +92,6 @@ from `OrderedC5`, including all 11 compared theorems (10 listed first and
 #print axioms OrderedC5.edgeCount_reverse
 #print axioms OrderedC5.turan_reverse
 #print axioms OrderedC5.reverse_two
+#print axioms OrderedC5.reverse_one
+#print axioms OrderedC5.pattern_reversals
+#print axioms OrderedC5.reversed_star_construction

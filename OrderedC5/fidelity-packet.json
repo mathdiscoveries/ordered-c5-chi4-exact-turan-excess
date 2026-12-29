@@ -254,6 +254,21 @@
       "kind": "nat_truncating_sub"
     },
     {
+      "declaration": "OrderedC5.reversed_star_construction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OrderedC5.reversed_star_construction",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
       "declaration": "OrderedC5.star_construction",
       "details": [
         "HDiv.hDiv",
@@ -286,7 +301,23 @@
   ],
   "kind": "fidelity-packet",
   "schema_version": 1,
+  "spec_module": "Challenge",
   "theorems": [
+    {
+      "name": "OrderedC5.critical_one",
+      "statement": "OrderedC5.IsIntervalChromaticNumber (OrderedC5.H₁.deleteEdge 0 1) 3",
+      "statement_sha256": "52bcb715daaa76a42286be0eaf77c8c5840b36172cb968962e5dac7d12c77680"
+    },
+    {
+      "name": "OrderedC5.critical_two",
+      "statement": "OrderedC5.IsIntervalChromaticNumber (OrderedC5.H₂.deleteEdge 2 3) 3",
+      "statement_sha256": "8d36bf2d03a848c7988ae100bf98be044b10c5535e7d6e06b886a53cbbbb5320"
+    },
+    {
+      "name": "OrderedC5.critical_two_rev",
+      "statement": "OrderedC5.IsIntervalChromaticNumber (OrderedC5.H₂rev.deleteEdge 1 2) 3",
+      "statement_sha256": "c4d0f7588f3aac6303b5aa2c13d243c660c6b689208d2232e501631e60b77090"
+    },
     {
       "name": "OrderedC5.deletion_triangle_one",
       "statement": "∀ {n : Nat} (G : OrderedC5.OrderedGraph n), ¬OrderedC5.Contains OrderedC5.H₁ G → (∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d) → ∃ (a : Fin n), ∃ (b : Fin n), ∃ (c : Fin n), ∃ (d : Fin n), OrderedC5.IsK4 G a b c d ∧ ∀ (w : Fin n), w ≠ c → ¬(G.adj a w = true ∧ G.adj b w = true ∧ G.adj d w = true)",
@@ -323,9 +354,19 @@
       "statement_sha256": "609edab6cf6722575e76d758e56c9fb976adebe15ff234281d51ef48393e5b4e"
     },
     {
+      "name": "OrderedC5.pattern_reversals",
+      "statement": "OrderedC5.H₁.reverse = OrderedC5.H₁ ∧ OrderedC5.H₂.reverse = OrderedC5.H₂rev ∧ OrderedC5.H₂rev.reverse = OrderedC5.H₂",
+      "statement_sha256": "c08967c35139859508cf42fdd78c3fd595d9d95b8ff221c2f7aee6aad0d3e02c"
+    },
+    {
       "name": "OrderedC5.patterns_are_five_cycles",
       "statement": "(OrderedC5.IsFiveCycle OrderedC5.H₁ ∧ OrderedC5.IsFiveCycle OrderedC5.H₂ ∧ OrderedC5.IsFiveCycle OrderedC5.H₂rev) ∧ OrderedC5.H₁ ≠ OrderedC5.H₂ ∧ OrderedC5.H₁ ≠ OrderedC5.H₂rev ∧ OrderedC5.H₂ ≠ OrderedC5.H₂rev",
       "statement_sha256": "f3b2859bb41e2072f2e801c7247b6958d50ed72a08e7286d342c6a57919b9b32"
+    },
+    {
+      "name": "OrderedC5.reversed_star_construction",
+      "statement": "∀ (n : Nat), ¬OrderedC5.Contains OrderedC5.H₂rev (OrderedC5.starGraph n (n / 3) ((n + 2) / 3)).reverse ∧ (OrderedC5.starGraph n (n / 3) ((n + 2) / 3)).reverse.edgeCount = (n ^ 2 + n - 1) / 3",
+      "statement_sha256": "84ca852061d7752b04ac0754bfa90d20104e81516e9e160868a80c72a6ec26e3"
     },
     {
       "name": "OrderedC5.star_construction",

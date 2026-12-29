@@ -61,7 +61,8 @@ def IsFiveCycle (H : OrderedGraph 5) : Prop :=
   ∃ σ : Fin 5 → Fin 5, (∀ i j, σ i = σ j → i = j) ∧
     ∀ i j, H.adj (σ i) (σ j) = true ↔ (j = i + 1 ∨ i = j + 1)
 
-/-- The ordered graph on `Fin n` whose edges are the listed pairs. -/
+/-- Two distinct vertices of `Fin n` are adjacent exactly when the list
+contains their pair in either order. -/
 def ofEdges (n : Nat) (L : List (Fin n × Fin n)) : OrderedGraph n where
   adj i j := decide (i ≠ j ∧ ((i, j) ∈ L ∨ (j, i) ∈ L))
   symm _ _ := decide_eq_decide.mpr

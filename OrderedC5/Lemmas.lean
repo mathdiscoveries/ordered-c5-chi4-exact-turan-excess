@@ -77,4 +77,22 @@ theorem upper_bound (G : OrderedGraph n)
   h.elim (fun h => upper_one G ((free_one_iff G).mp h))
     (fun h => upper_two G ((free_two_iff G).mp h))
 
+/-- Reversal fixes `H₁` and exchanges `H₂` and `H₂rev`. -/
+theorem pattern_reversals :
+    H₁.reverse = H₁ ∧ H₂.reverse = H₂rev ∧ H₂rev.reverse = H₂ :=
+  ⟨reverse_one, reverse_two, by rw [← reverse_two, reverse_reverse]⟩
+
+/-- For every natural `n`, the reversed balanced star construction avoids `H₂rev`
+and has `⌊max(0, n² + n - 1)/3⌋` edges. -/
+theorem reversed_star_construction (n : Nat) :
+    ¬ Contains H₂rev (starGraph n (n / 3) ((n + 2) / 3)).reverse ∧
+      (starGraph n (n / 3) ((n + 2) / 3)).reverse.edgeCount = (n ^ 2 + n - 1) / 3 := by
+  constructor
+  · intro h
+    have hc := contains_reverse h
+    rw [pattern_reversals.2.2, reverse_reverse] at hc
+    exact (star_construction n).1 _ _ hc
+  · rw [edgeCount_reverse]
+    exact (star_construction n).2
+
 end OrderedC5

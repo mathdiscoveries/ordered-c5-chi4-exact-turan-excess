@@ -103,6 +103,21 @@ theorem upper_bound_nonvacuous :
       ∃ (_ : ¬ Contains H₁ G ∨ ¬ Contains H₂ G), True :=
   ⟨7, pathGraph 7 2 3, Or.inl ((path_construction 7).1 2 3), trivial⟩
 
+theorem critical_one_nonvacuous : H₁.adj 0 1 = true := by decide
+
+theorem critical_two_nonvacuous : H₂.adj 2 3 = true := by decide
+
+theorem critical_two_rev_nonvacuous : H₂rev.adj 1 2 = true := by decide
+
+theorem pattern_reversals_nonvacuous : H₂.reverse ≠ H₂ := by
+  rw [pattern_reversals.2.1]
+  exact patterns_are_five_cycles.2.2.2.symm
+
+theorem reversed_star_construction_nonvacuous :
+    ¬ Contains H₂rev (starGraph 7 2 3).reverse ∧
+      (starGraph 7 2 3).reverse.edgeCount = 18 :=
+  reversed_star_construction 7
+
 /-! ## Tests of the definitions -/
 
 theorem graph_yes : ∃ G : OrderedGraph 2, G.adj 0 1 = true :=
