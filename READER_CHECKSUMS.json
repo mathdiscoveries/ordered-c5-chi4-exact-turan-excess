@@ -245,18 +245,18 @@
     },
     {
       "path": "OrderedC5/fidelity.json",
-      "source_sha256": "a0c297c45d6d54839b839dbd2f76cc3193d6fd9b72685ce42b7b2216b429ddc2",
-      "source_lines": 280,
-      "reader_sha256": "1da0811a4a3a03debedc854d158707d4ac7563afc62d66f4e580b9bc170dcaff",
-      "reader_lines": 262,
+      "source_sha256": "df42cddd40b5498b8f8e73b3047e4358b03d597f85dfff0dcc38a6c34a801868",
+      "source_lines": 278,
+      "reader_sha256": "e80a80b3c77efa445fabd0202f4a73a696d2497adda98acae747c8f3d3aa5a0d",
+      "reader_lines": 260,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "OrderedC5/receipt.json",
-      "source_sha256": "47f3d26faff7e5188ca1c71cb4313ffc640c61050e9350d07d7a1e2f51be8e61",
-      "source_lines": 2535,
-      "reader_sha256": "3aea78887056ccbdd8883aa9d1355b6f91c2df81da4b3bf5d6a2423cdf533b98",
-      "reader_lines": 2166,
+      "source_sha256": "b39d72bf1f23089d61587ad746bbf4b61a934111d9472482d1ca47566dd629d3",
+      "source_lines": 2538,
+      "reader_sha256": "b4d02ddc354aafd8da55d16c3f76b630cd80800a794af8d750112545e243442c",
+      "reader_lines": 2167,
       "summary": "standalone reader metadata export"
     },
     {

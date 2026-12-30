@@ -2,13 +2,11 @@
   "schema_version": 2,
   "discipline": "pure-math",
   "sources_sha256": "9e11db74a9cbef1a89e0d1d4d97c43118460bfa211373e23c90a1d83db4fe5a4",
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 83,
     "compared_theorems": 16,
     "supporting": 67,
-    "note": "OrderedC5/Verify.lean runs #print axioms on 83 declarations: the 16 library theorems that prove the statements compared in Challenge.lean and 67 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+    "note": "axiom_reports counts the standalone #print axioms queries listed in OrderedC5/Verify.lean, not all declarations in the library. compared_theorems counts the targets matched against Challenge.lean via comparator.json, and supporting counts the remaining standalone queries in OrderedC5/Verify.lean. OrderedC5/Verify.lean runs #print axioms on 83 declarations: the 16 library theorems that prove the statements compared in Challenge.lean and 67 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
@@ -20,7 +18,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Asserts IsFiveCycle for H₁, H₂, and H₂rev together with all three pairwise inequalities H₁ ≠ H₂, H₁ ≠ H₂rev, and H₂ ≠ H₂rev. Under the 0-based shift Fin 5 = {0,1,2,3,4} corresponding to [5] = {1,2,3,4,5}, the edge lists of H₁, H₂, and H₂rev match the target table exactly, and IsFiveCycle captures exact cyclic-traversal 5-cycles on Fin 5."
+      "justification": "OrderedC5.patterns_are_five_cycles proves OrderedC5.IsFiveCycle for OrderedC5.H₁, OrderedC5.H₂, and OrderedC5.H₂rev (which encode {12, 13, 24, 35, 45}, {12, 13, 25, 34, 45}, and {12, 14, 23, 35, 45} under the 0-based shift in OrderedC5/Defs.lean) together with all three pairwise inequalities. OrderedC5.IsFiveCycle requires an injective (hence bijective on Fin 5) cyclic listing matching exact mod-5 adjacency."
     },
     {
       "id": "C2",
@@ -32,7 +30,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous",
-      "justification": "Exact biconditional over all H : OrderedGraph 5 satisfying IsFiveCycle H, equating IsIntervalChromaticNumber H 4 (weakly increasing proper 4-coloring exists and no weakly increasing proper s-coloring exists for s < 4) with H = H₁ ∨ H = H₂ ∨ H = H₂rev. Non-vacuity is witnessed by OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous (and both sides of the equivalence are inhabited in OrderedC5Sanity.interval_chromatic_four_iff_both_sides)."
+      "justification": "OrderedC5.interval_chromatic_four_iff proves the exact biconditional between OrderedC5.IsIntervalChromaticNumber H 4 and H = OrderedC5.H₁ ∨ H = OrderedC5.H₂ ∨ H = OrderedC5.H₂rev for every H : OrderedC5.OrderedGraph 5 satisfying OrderedC5.IsFiveCycle H. Both directions and nonvacuity are witnessed in OrderedC5/Sanity.lean by OrderedC5Sanity.interval_chromatic_four_iff_nonvacuous and OrderedC5Sanity.interval_chromatic_four_iff_both_sides."
     },
     {
       "id": "C3",
@@ -44,7 +42,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OrderedC5Sanity.interval_color_critical_nonvacuous",
-      "justification": "For every H : OrderedGraph 5 with IsFiveCycle H and IsIntervalChromaticNumber H 4, proves the existence of vertices a, b : Fin 5 with H.adj a b = true (hence an undirected edge in E(H)) such that IsIntervalChromaticNumber (H.deleteEdge a b) 3. Non-vacuity is witnessed by OrderedC5Sanity.interval_color_critical_nonvacuous."
+      "justification": "OrderedC5.interval_color_critical proves that every H : OrderedC5.OrderedGraph 5 satisfying OrderedC5.IsFiveCycle H and OrderedC5.IsIntervalChromaticNumber H 4 has vertices a, b : Fin 5 with H.adj a b = true (hence a ≠ b by irreflexivity) and OrderedC5.IsIntervalChromaticNumber (OrderedC5.OrderedGraph.deleteEdge H a b) 3. Nonvacuity is witnessed by OrderedC5Sanity.interval_color_critical_nonvacuous in OrderedC5/Sanity.lean."
     },
     {
       "id": "C4",
@@ -56,7 +54,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OrderedC5Sanity.ordered_turan_number_nonvacuous",
-      "justification": "Quantifies over all n : Nat and all H : OrderedGraph 5 with IsFiveCycle H and IsIntervalChromaticNumber H 4, establishing IsOrderedTuranNumber n H ((n ^ 2 + n - 1) / 3). IsOrderedTuranNumber asserts both existence of an attaining H-free graph and the universal upper bound on edgeCount. On Nat, (n ^ 2 + n - 1) / 3 evaluates to 0 at n = 0 (by truncating subtraction) and to exact floor ⌊(n^2 + n - 1)/3⌋ for all n ≥ 1. Non-vacuity is witnessed at n = 7 with H₂rev by OrderedC5Sanity.ordered_turan_number_nonvacuous."
+      "justification": "OrderedC5.ordered_turan_number proves OrderedC5.IsOrderedTuranNumber n H ((n ^ 2 + n - 1) / 3) for every n : Nat and every H : OrderedC5.OrderedGraph 5 satisfying OrderedC5.IsFiveCycle H and OrderedC5.IsIntervalChromaticNumber H 4. OrderedC5.IsOrderedTuranNumber bundles existence of an H-free ordered graph with that edge count and the matching upper bound for all H-free ordered graphs; Nat truncating subtraction yields 0 at n = 0 and floor((n^2 + n - 1)/3) for all n >= 1."
     },
     {
       "id": "C5",
@@ -67,7 +65,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Proves ∀ n : Nat, (n ^ 2 + n - 1) / 3 = n ^ 2 / 3 + (n - 1) / 3. On Nat, truncating subtraction x - 1 equals max(0, x - 1) and division by 3 is exact floor division, so at n = 0 both sides equal 0 = 0 + 0, and for all n ≥ 1 no truncation occurs and the identity matches ⌊(n^2 + n - 1)/3⌋ = ⌊n^2/3⌋ + ⌊(n - 1)/3⌋."
+      "justification": "OrderedC5.excess_formula proves (n ^ 2 + n - 1) / 3 = n ^ 2 / 3 + (n - 1) / 3 for all n : Nat. On Nat, truncating subtraction evaluates (0 ^ 2 + 0 - 1) / 3 and (0 - 1) / 3 to 0 (matching 0 = 0 + 0 at n = 0), and for all n >= 1 no truncation occurs so both sides equal the exact floor-division identity."
     },
     {
       "id": "C6",
@@ -78,7 +76,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Quantifies over all n : Nat and unrestricted a, b : Nat (no a + b ≤ n restriction), proving ¬ Contains H₁ (pathGraph n a b) and (pathGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3. Under the 0-based vertex shift, pathGraph n a b matches G₁(n; a, b) exactly (including degenerate/empty intervals and n = 0)."
+      "justification": "OrderedC5.path_construction proves for all n : Nat both that ¬ OrderedC5.Contains OrderedC5.H₁ (OrderedC5.pathGraph n a b) for arbitrary a, b : Nat and that (OrderedC5.pathGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3. OrderedC5.pathGraph (via OrderedC5.pathRel and OrderedC5.Split) matches G_1(n; a, b) under the 0-based vertex shift for all nonnegative n, a, b."
     },
     {
       "id": "C7",
@@ -89,7 +87,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Quantifies over all n : Nat and unrestricted a, b : Nat, proving ¬ Contains H₂ (starGraph n a b) and (starGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3. Under the 0-based vertex shift, starGraph n a b places the middle-interval star center at vertex a (corresponding to a + 1 in 1-based labels) connected to all j with a < j < min(n, a + b), matching G₂(n; a, b) exactly."
+      "justification": "OrderedC5.star_construction proves for all n : Nat both that ¬ OrderedC5.Contains OrderedC5.H₂ (OrderedC5.starGraph n a b) for arbitrary a, b : Nat and that (OrderedC5.starGraph n (n / 3) ((n + 2) / 3)).edgeCount = (n ^ 2 + n - 1) / 3. OrderedC5.starGraph (via OrderedC5.starRel and OrderedC5.Split) matches G_2(n; a, b) under the 0-based shift for all nonnegative n, a, b."
     },
     {
       "id": "C8",
@@ -101,7 +99,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_one_nonvacuous",
-      "justification": "For every n : Nat and G : OrderedGraph n with ¬ Contains H₁ G and a 4-clique (equivalently ordered a < b < c < d via IsK4), yields a 4-clique a < b < c < d in G such that no w ≠ c is adjacent to all of a, b, and d. Non-vacuity is witnessed at n = 7 by OrderedC5Sanity.deletion_triangle_one_nonvacuous."
+      "justification": "OrderedC5.deletion_triangle_one assumes ¬ OrderedC5.Contains OrderedC5.H₁ G and existence of OrderedC5.IsK4 G a b c d, and yields a 4-clique a < b < c < d satisfying OrderedC5.IsK4 G a b c d such that no w ≠ c is adjacent to all three of a, b, and d. Nonvacuity is witnessed on a 7-vertex graph by OrderedC5Sanity.deletion_triangle_one_nonvacuous in OrderedC5/Sanity.lean."
     },
     {
       "id": "C9",
@@ -113,7 +111,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OrderedC5Sanity.deletion_triangle_two_nonvacuous",
-      "justification": "For every n : Nat and G : OrderedGraph n with ¬ Contains H₂ G and a 4-clique (IsK4), yields a 4-clique a < b < c < d in G such that no w ≠ b is adjacent to all of a, c, and d. Non-vacuity is witnessed at n = 7 by OrderedC5Sanity.deletion_triangle_two_nonvacuous."
+      "justification": "OrderedC5.deletion_triangle_two assumes ¬ OrderedC5.Contains OrderedC5.H₂ G and existence of OrderedC5.IsK4 G a b c d, and yields a 4-clique a < b < c < d satisfying OrderedC5.IsK4 G a b c d such that no w ≠ b is adjacent to all three of a, c, and d. Nonvacuity is witnessed on a 7-vertex graph by OrderedC5Sanity.deletion_triangle_two_nonvacuous in OrderedC5/Sanity.lean."
     },
     {
       "id": "C10",
@@ -125,7 +123,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OrderedC5Sanity.upper_bound_nonvacuous",
-      "justification": "For every n : Nat and G : OrderedGraph n satisfying ¬ Contains H₁ G ∨ ¬ Contains H₂ G (with or without a 4-clique), proves G.edgeCount ≤ (n ^ 2 + n - 1) / 3, which equals f(n) for all n ≥ 0 including n = 0. Non-vacuity is witnessed at n = 7 by OrderedC5Sanity.upper_bound_nonvacuous."
+      "justification": "OrderedC5.upper_bound proves that for every n : Nat and every G : OrderedC5.OrderedGraph n satisfying ¬ OrderedC5.Contains OrderedC5.H₁ G ∨ ¬ OrderedC5.Contains OrderedC5.H₂ G, OrderedC5.OrderedGraph.edgeCount G ≤ (n ^ 2 + n - 1) / 3. Both n = 0 (yielding 0 ≤ 0) and n >= 1 match f(n) exactly; nonvacuity is witnessed by OrderedC5Sanity.upper_bound_nonvacuous in OrderedC5/Sanity.lean."
     },
     {
       "id": "C11",
@@ -137,7 +135,7 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OrderedC5Sanity.turan_reverse_nonvacuous",
-      "justification": "For arbitrary n, k, m : Nat and H : OrderedGraph k, proves IsOrderedTuranNumber n H m → IsOrderedTuranNumber n H.reverse m. IsOrderedTuranNumber encodes both existence of an attaining avoiding graph and the universal edge upper bound, and H.reverse corresponds under 0-based indexing (Fin.rev i = k - 1 - i) to the label reversal i ↦ k + 1 - i. Non-vacuity is witnessed at n = 7, k = 5, m = 18 with H₂ by OrderedC5Sanity.turan_reverse_nonvacuous."
+      "justification": "OrderedC5.turan_reverse proves OrderedC5.IsOrderedTuranNumber n H m → OrderedC5.IsOrderedTuranNumber n (OrderedC5.OrderedGraph.reverse H) m for all n, k, m : Nat and H : OrderedC5.OrderedGraph k. OrderedC5.IsOrderedTuranNumber encodes existence of an avoiding graph attaining m edges together with the upper bound m, matching both hypothesis and conclusion; nonvacuity is witnessed by OrderedC5Sanity.turan_reverse_nonvacuous in OrderedC5/Sanity.lean."
     },
     {
       "id": "C12",
@@ -148,7 +146,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Under the preceding table statement in the informal claim ledger that deleting the indicated edge reduces the interval chromatic number to exactly 3, OrderedC5.critical_one proves IsIntervalChromaticNumber (H₁.deleteEdge 0 1) 3, where H₁ has edges [(0,1),(0,2),(1,3),(2,4),(3,4)] (1-based {12,13,24,35,45}) and (0,1) is edge 12 (present in H₁ definitionally, also verified in interval_color_critical and OrderedC5Sanity.critical_one_nonvacuous)."
+      "justification": "Under the preceding sentence in the informal claim ledger stating that deleting the indicated edge in each row reduces the interval chromatic number to exactly 3, OrderedC5.critical_one proves OrderedC5.IsIntervalChromaticNumber (OrderedC5.OrderedGraph.deleteEdge OrderedC5.H₁ 0 1) 3, where (0, 1) corresponds to paper edge 12 in OrderedC5.H₁ (confirmed to be an edge by OrderedC5Sanity.critical_one_nonvacuous in OrderedC5/Sanity.lean)."
     },
     {
       "id": "C13",
@@ -159,7 +157,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Under the preceding table statement in the informal claim ledger that deleting the indicated edge reduces the interval chromatic number to exactly 3, OrderedC5.critical_two proves IsIntervalChromaticNumber (H₂.deleteEdge 2 3) 3, where H₂ has edges [(0,1),(0,2),(1,4),(2,3),(3,4)] (1-based {12,13,25,34,45}) and (2,3) is edge 34 (present in H₂ definitionally, also verified in interval_color_critical and OrderedC5Sanity.critical_two_nonvacuous)."
+      "justification": "Under the preceding sentence in the informal claim ledger stating that deleting the indicated edge in each row reduces the interval chromatic number to exactly 3, OrderedC5.critical_two proves OrderedC5.IsIntervalChromaticNumber (OrderedC5.OrderedGraph.deleteEdge OrderedC5.H₂ 2 3) 3, where (2, 3) corresponds to paper edge 34 in OrderedC5.H₂ (confirmed to be an edge by OrderedC5Sanity.critical_two_nonvacuous in OrderedC5/Sanity.lean)."
     },
     {
       "id": "C14",
@@ -170,7 +168,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Under the preceding table statement in the informal claim ledger that deleting the indicated edge reduces the interval chromatic number to exactly 3, OrderedC5.critical_two_rev proves IsIntervalChromaticNumber (H₂rev.deleteEdge 1 2) 3, where H₂rev has edges [(0,1),(0,3),(1,2),(2,4),(3,4)] (1-based {12,14,23,35,45}) and (1,2) is edge 23 (present in H₂rev definitionally, also verified in interval_color_critical and OrderedC5Sanity.critical_two_rev_nonvacuous)."
+      "justification": "Under the preceding sentence in the informal claim ledger stating that deleting the indicated edge in each row reduces the interval chromatic number to exactly 3, OrderedC5.critical_two_rev proves OrderedC5.IsIntervalChromaticNumber (OrderedC5.OrderedGraph.deleteEdge OrderedC5.H₂rev 1 2) 3, where (1, 2) corresponds to paper edge 23 in OrderedC5.H₂rev (confirmed to be an edge by OrderedC5Sanity.critical_two_rev_nonvacuous in OrderedC5/Sanity.lean)."
     },
     {
       "id": "C15",
@@ -181,7 +179,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Proves all three equalities H₁.reverse = H₁ ∧ H₂.reverse = H₂rev ∧ H₂rev.reverse = H₂ directly on OrderedGraph 5."
+      "justification": "OrderedC5.pattern_reversals proves OrderedC5.OrderedGraph.reverse OrderedC5.H₁ = OrderedC5.H₁ ∧ OrderedC5.OrderedGraph.reverse OrderedC5.H₂ = OrderedC5.H₂rev ∧ OrderedC5.OrderedGraph.reverse OrderedC5.H₂rev = OrderedC5.H₂, matching all three reversal identities verbatim."
     },
     {
       "id": "C16",
@@ -192,69 +190,69 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "For every n : Nat, proves that the order-reversal (starGraph n (n / 3) ((n + 2) / 3)).reverse of the balanced star graph G₂(n) avoids H₂rev and has edgeCount equal to (n ^ 2 + n - 1) / 3 = f(n)."
+      "justification": "OrderedC5.reversed_star_construction proves for every n : Nat that (OrderedC5.OrderedGraph.reverse (OrderedC5.starGraph n (n / 3) ((n + 2) / 3))) satisfies ¬ OrderedC5.Contains OrderedC5.H₂rev and has OrderedC5.OrderedGraph.edgeCount equal to (n ^ 2 + n - 1) / 3, matching f(n) at both n = 0 and n >= 1."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "OrderedC5.excess_formula",
       "kind": "division_operator",
-      "justification": "All divisions in `(n ^ 2 + n - 1) / 3 = n ^ 2 / 3 + (n - 1) / 3` divide a natural number by the nonzero constant 3, which is exact floor division `⌊· / 3⌋` matching the source identity for every `n : Nat`."
+      "justification": "In OrderedC5.excess_formula, Nat division by 3 in (n ^ 2 + n - 1) / 3, n ^ 2 / 3, and (n - 1) / 3 is exact floor division by the nonzero constant 3, matching the mathematical floor expressions in the informal claim ledger C5."
     },
     {
       "declaration": "OrderedC5.excess_formula",
       "kind": "nat_truncating_sub",
-      "justification": "Truncating `Nat` subtraction `x - 1 = max(0, x - 1)` is exact across all `n : Nat`: at `n = 0` both `0^2 + 0 - 1` and `0 - 1` truncate to `0`, yielding `0 = 0 + 0`; for all `n ≥ 1`, `n^2 + n ≥ 2 > 1` and `n ≥ 1`, so no truncation occurs."
+      "justification": "In OrderedC5.excess_formula, Nat truncating subtraction in n ^ 2 + n - 1 and n - 1 evaluates to 0 at n = 0 (matching f(0) = 0 and max(0, n - 1) = 0 in the informal claim ledger C5) and never truncates for n >= 1."
     },
     {
       "declaration": "OrderedC5.ordered_turan_number",
       "kind": "division_operator",
-      "justification": "Division by the nonzero constant `3` on `Nat` in `(n ^ 2 + n - 1) / 3` is exact floor division `⌊· / 3⌋`, matching `f(n)` for every `n : Nat`."
+      "justification": "In OrderedC5.ordered_turan_number, Nat division by 3 in (n ^ 2 + n - 1) / 3 is exact floor division by the nonzero constant 3, matching f(n) in the informal claim ledger C4."
     },
     {
       "declaration": "OrderedC5.ordered_turan_number",
       "kind": "nat_truncating_sub",
-      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` gives `0` at `n = 0` (matching `f(0) = 0`) and never truncates for `n ≥ 1` since `n ^ 2 + n ≥ 2 > 1`."
+      "justification": "In OrderedC5.ordered_turan_number, Nat truncating subtraction in n ^ 2 + n - 1 yields 0 at n = 0 (giving f(0) = 0, matching the piecewise definition in the informal claim ledger C4) and never truncates for n >= 1 since n ^ 2 + n >= 2."
     },
     {
       "declaration": "OrderedC5.path_construction",
       "kind": "division_operator",
-      "justification": "Divisions by the nonzero constant `3` on `Nat` in `n / 3`, `(n + 2) / 3`, and `(n ^ 2 + n - 1) / 3` compute exact floor values `⌊n / 3⌋`, `⌊(n + 2) / 3⌋`, and `f(n)` for all `n : Nat`."
+      "justification": "In OrderedC5.path_construction, Nat division by 3 in n / 3, (n + 2) / 3, and (n ^ 2 + n - 1) / 3 is exact floor division by the nonzero constant 3, matching a = floor(n/3), b = floor((n + 2)/3), and f(n) in the informal claim ledger C6."
     },
     {
       "declaration": "OrderedC5.path_construction",
       "kind": "nat_truncating_sub",
-      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` produces `0` at `n = 0` (matching the 0 edges of `pathGraph 0 0 0` and `f(0) = 0`) and never truncates for `n ≥ 1`."
+      "justification": "In OrderedC5.path_construction, Nat truncating subtraction in n ^ 2 + n - 1 yields 0 at n = 0 (matching e(G_1(0)) = 0 = f(0)) and never truncates for n >= 1."
     },
     {
       "declaration": "OrderedC5.reversed_star_construction",
       "kind": "division_operator",
-      "justification": "Divisions by the nonzero constant `3` on `Nat` in `n / 3`, `(n + 2) / 3`, and `(n ^ 2 + n - 1) / 3` compute exact floor values `⌊n / 3⌋`, `⌊(n + 2) / 3⌋`, and `f(n)` for all `n : Nat`."
+      "justification": "In OrderedC5.reversed_star_construction, Nat division by 3 in n / 3, (n + 2) / 3, and (n ^ 2 + n - 1) / 3 is exact floor division by the nonzero constant 3, matching the balanced split and edge count f(n) in the informal claim ledger C16."
     },
     {
       "declaration": "OrderedC5.reversed_star_construction",
       "kind": "nat_truncating_sub",
-      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` produces `0` at `n = 0` (matching the 0 edges of `(starGraph 0 0 0).reverse` and `f(0) = 0`) and never truncates for `n ≥ 1`."
+      "justification": "In OrderedC5.reversed_star_construction, Nat truncating subtraction in n ^ 2 + n - 1 yields 0 at n = 0 (matching f(0) = 0) and never truncates for n >= 1."
     },
     {
       "declaration": "OrderedC5.star_construction",
       "kind": "division_operator",
-      "justification": "Divisions by the nonzero constant `3` on `Nat` in `n / 3`, `(n + 2) / 3`, and `(n ^ 2 + n - 1) / 3` compute exact floor values `⌊n / 3⌋`, `⌊(n + 2) / 3⌋`, and `f(n)` for all `n : Nat`."
+      "justification": "In OrderedC5.star_construction, Nat division by 3 in n / 3, (n + 2) / 3, and (n ^ 2 + n - 1) / 3 is exact floor division by the nonzero constant 3, matching a = floor(n/3), b = floor((n + 2)/3), and f(n) in the informal claim ledger C7."
     },
     {
       "declaration": "OrderedC5.star_construction",
       "kind": "nat_truncating_sub",
-      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` produces `0` at `n = 0` (matching the 0 edges of `starGraph 0 0 0` and `f(0) = 0`) and never truncates for `n ≥ 1`."
+      "justification": "In OrderedC5.star_construction, Nat truncating subtraction in n ^ 2 + n - 1 yields 0 at n = 0 (matching e(G_2(0)) = 0 = f(0)) and never truncates for n >= 1."
     },
     {
       "declaration": "OrderedC5.upper_bound",
       "kind": "division_operator",
-      "justification": "Division by the nonzero constant `3` on `Nat` in `(n ^ 2 + n - 1) / 3` computes exact floor division `⌊· / 3⌋`, matching `f(n)` for every `n : Nat`."
+      "justification": "In OrderedC5.upper_bound, Nat division by 3 in (n ^ 2 + n - 1) / 3 is exact floor division by the nonzero constant 3, matching f(n) in the informal claim ledger C10."
     },
     {
       "declaration": "OrderedC5.upper_bound",
       "kind": "nat_truncating_sub",
-      "justification": "Truncating `Nat` subtraction in `(n ^ 2 + n - 1) / 3` yields `0` at `n = 0` (matching `G.edgeCount ≤ 0` on the empty graph) and never truncates for `n ≥ 1`."
+      "justification": "In OrderedC5.upper_bound, Nat truncating subtraction in n ^ 2 + n - 1 yields 0 at n = 0 (matching e(G) <= 0 = f(0) on the empty graph) and never truncates for n >= 1."
     }
   ],
   "external_hypotheses": [],

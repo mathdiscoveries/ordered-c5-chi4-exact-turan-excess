@@ -65,6 +65,23 @@ H2 = {12, 13, 25, 34, 45} and H2rev = {12, 14, 23, 35, 45}.
   the ordered graph on [k] with edge set
   {{k + 1 - i, k + 1 - j} : {i, j} an edge of H}.
 
+In addition to the 11 numbered results above (P0, T1–T4, L1–L6), the
+formalization exports 5 further compared theorems in `Challenge.lean` and
+`comparator.json` (16 compared theorems in total):
+
+- `OrderedC5.critical_one`: Deleting edge 12 from H1 gives an ordered graph on
+  [5] with interval chromatic number 3.
+- `OrderedC5.critical_two`: Deleting edge 34 from H2 gives an ordered graph on
+  [5] with interval chromatic number 3.
+- `OrderedC5.critical_two_rev`: Deleting edge 23 from H2rev gives an ordered
+  graph on [5] with interval chromatic number 3.
+- `OrderedC5.pattern_reversals`: Order-reversal fixes H1 and exchanges H2 and
+  H2rev: H1^rev = H1, H2^rev = H2rev, and (H2rev)^rev = H2.
+- `OrderedC5.reversed_star_construction`: For every integer n >= 0, the
+  order-reversal (G_2(n))^rev of the balanced star graph
+  G_2(n) = G_2(n; floor(n/3), floor((n + 2)/3)) avoids H2rev and has
+  e((G_2(n))^rev) = f(n) = floor(max(0, n^2 + n - 1)/3) edges.
+
 In Lean the vertices are numbered from 0, so every label drops by one. The
 Lean forms of T3 and T4 also cover n = 0, where truncated subtraction makes
 both sides 0, the true value for the graph without vertices.
