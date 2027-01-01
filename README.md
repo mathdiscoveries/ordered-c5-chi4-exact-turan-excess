@@ -1,4 +1,4 @@
-# Exact Ordered Turán Number of Interval-Chromatic-4 Ordered 5-Cycles
+# Ordered Turán Number of chi_< = 4 Ordered 5-Cycles
 
 Pure core Lean 4 (zero Mathlib imports) formalization packaged for the Palomar Registry.
 It proves the exact ordered Turán number of the ordered 5-cycles of interval

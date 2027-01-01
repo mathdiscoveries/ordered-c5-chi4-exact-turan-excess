@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Exact Ordered Turán Number of Interval-Chromatic-4 Ordered 5-Cycles"
+  name: "Ordered Turán Number of chi_< = 4 Ordered 5-Cycles"
   description: "By Simonovits's theorem, forbidding any color-critical $4$-chromatic unordered graph gives the exact Turán bound $t_3(n) = \\lfloor n^2/3 \\rfloor$ for large $n$. We study the vertex-ordered analogue for ordered $5$-cycles on $[5]$ of interval chromatic number $4$. Among all $12$ labeled ordered $5$-cycles, exactly $3$ pairwise distinct graphs have interval chromatic number $4$: $H_1$ ($\\{12,13,24,35,45\\}$), $H_2$ ($\\{12,13,25,34,45\\}$), and its reversal $H_2^{rev}$ ($\\{12,14,23,35,45\\}$). All three are interval-color-critical, yet for every $n \\ge 1$ and each $H \\in \\{H_1, H_2, H_2^{rev}\\}$ we prove $ex_{<}(n, H) = \\lfloor (n^2 + n - 1)/3 \\rfloor = t_3(n) + \\lfloor (n - 1)/3 \\rfloor$. Adding a middle-interval path for $H_1$, a left-centered middle-interval star for $H_2$, or its reflection for $H_2^{rev}$ to the balanced $3$-partite ordered graph with middle interval size $\\lceil n/3 \\rceil$ attains this bound, and extremal $K_4$-triangle deletion matches it by induction, giving linear excess for all $n \\ge 4$. Pure-kernel Lean 4 proves all $16$ compared statements unconditionally without Mathlib. Companion paper and verification archive: https://mathdiscoveries.org/results/ordered-c5-chi4-exact-turan-excess"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C35", "05C15"]
 
 sources:
-  - title: "Exact Ordered Turán Number of Interval-Chromatic-4 Ordered 5-Cycles"
+  - title: "Ordered Turán Number of chi_< = 4 Ordered 5-Cycles"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25464039"
